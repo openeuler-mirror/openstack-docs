@@ -2448,7 +2448,7 @@ XenServer 5.6 包含一个名为透明页面共享 （TPS） 的内存过量使�
 #### 参考书目
 
 - Sunar、Eisenbarth、Inci、Gorka Irazoqui Apecechea。对 Xen 和 VMware 进行细粒度跨虚拟机攻击是可能的！2014。 <https://eprint.iacr.org/2014/248.pdf>
-- Artho、Yagi、Iijima、Kuniyasu Suzaki。内存重复数据删除对客户机操作系统的威胁。2011 年。<https://staff.aist.go.jp/c.artho/papers/EuroSec2011-suzaki.pdf>
+- Artho、Yagi、Iijima、Kuniyasu Suzaki。内存重复数据删除对客户机操作系统的威胁。2011 年。<https://people.kth.se/~artho/papers/EuroSec2011-suzaki.pdf>
 - KVM：基于内核的虚拟机。内核相同页合并。2010。<http://www.linux-kvm.org/page/KSM>
 - Xen 项目，Xen 安全模块：XSM-FLASK。2014。 <http://wiki.xen.org/wiki/Xen_Security_Modules_:_XSM-FLASK>
 - SELinux 项目，SVirt。2011。 <http://selinuxproject.org/page/SVirt>
