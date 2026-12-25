@@ -2,7 +2,7 @@
 
 [TOC]
 
-This document is the OpenStack deployment guide based on openEuler 24.03 LTS SP4, written by the openEuler OpenStack SIG. The content is contributed by SIG members. If you have any questions or find any issues during reading, please [contact](https://www.openeuler.openatom.cn/zh/sig/sig-openstack) the SIG maintainers, or directly [submit an issue](https://atomgit.com/openeuler/openstack/issues)
+This document is the OpenStack deployment guide based on openEuler 24.03 LTS SP5, written by the openEuler OpenStack SIG. The content is contributed by SIG members. If you have any questions or find any issues during reading, please [contact](https://www.openeuler.openatom.cn/zh/sig/sig-openstack) the SIG maintainers, or directly [submit an issue](https://atomgit.com/openeuler/openstack/issues)
 
 **Conventions**
 
@@ -42,7 +42,7 @@ OpenStack SIG provides multiple methods to deploy OpenStack based on openEuler t
 
 This document is based on the classic three-node environment for OpenStack deployment. The three nodes are Controller node, Compute node, and Storage node. The storage node generally only deploys storage services. If resources are limited, you can skip deploying this node separately and deploy the services from the storage node on the compute node.
 
-First, prepare three openEuler 24.03 LTS SP4 environments. Download and install the corresponding image based on your environment: [ISO image](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/ISO/), [qcow2 image](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/virtual_machine_img/).
+First, prepare three openEuler 24.03 LTS SP5 environments. Download and install the corresponding image based on your environment: [ISO image](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/ISO/), [qcow2 image](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/virtual_machine_img/).
 
 The installation follows the following topology:
 
@@ -62,7 +62,7 @@ The three-node service topology for this document is shown in the figures below 
 
 Before formal deployment, the following configuration and checks need to be performed on each node:
 
-1. Configure the openEuler 24.03 LTS SP4 official yum repository and enable the EPOL repository to support OpenStack
+1. Configure the openEuler 24.03 LTS SP5 official yum repository and enable the EPOL repository to support OpenStack
 
     ```shell
     yum update
@@ -77,10 +77,10 @@ Before formal deployment, the following configuration and checks need to be perf
 
     [EPOL]
     name=EPOL
-    baseurl=http://repo.openeuler.org/openEuler-24.03-LTS-SP4/EPOL/main/$basearch/
+    baseurl=http://repo.openeuler.org/openEuler-24.03-LTS-SP5/EPOL/main/$basearch/
     enabled=1
     gpgcheck=1
-    gpgkey=http://repo.openeuler.org/openEuler-24.03-LTS-SP4/OS/$basearch/RPM-GPG-KEY-openEuler
+    gpgkey=http://repo.openeuler.org/openEuler-24.03-LTS-SP5/OS/$basearch/RPM-GPG-KEY-openEuler
     EOF
     ```
 
@@ -3607,7 +3607,7 @@ Tempest is the integration testing service of OpenStack. If users need comprehen
     Open the `/usr/local/etc/oos/oos.conf` file and modify the configuration to your Huawei Cloud resource information. AK/SK is the user's Huawei Cloud login key. Other configurations can be kept as defaults (default uses Singapore region). You need to create corresponding resources on the cloud in advance, including:
 
     - A security group with the default name `oos`
-    - An openEuler image with the name format openEuler-%(release)s-%(arch)s, for example `openEuler-24.03-sp4-arm64`
+    - An openEuler image with the name format openEuler-%(release)s-%(arch)s, for example `openEuler-24.03-sp5-arm64`
     - A VPC with the name `oos_vpc`
     - Two subnets under this VPC, named `oos_subnet1` and `oos_subnet2`
 
@@ -3668,12 +3668,12 @@ Tempest is the integration testing service of OpenStack. If users need comprehen
     | swift_storage_devices  | Volume device name used by swift |
     | kolla_openeuler_plugin | Whether to enable the kolla plugin. If set to True, kolla will support deploying openEuler containers (only supported on openEuler LTS) |
 
-4. Create an openEuler 24.03 LTS SP4 x86_64 virtual machine on Huawei Cloud for deploying `all in one` OpenStack
+4. Create an openEuler 24.03 LTS SP5 x86_64 virtual machine on Huawei Cloud for deploying `all in one` OpenStack
 
     ```shell
     # sshpass is used during `oos env create` to configure passwordless access to the target virtual machine
     dnf install sshpass
-    oos env create -r 24.03-lts-sp4 -f small -a x86 -n test-oos all_in_one
+    oos env create -r 24.03-lts-sp5 -f small -a x86 -n test-oos all_in_one
     ```
 
     For specific parameters, use the `oos env create --help` command to check
@@ -3715,7 +3715,7 @@ The managed virtual machine must ensure:
 ```shell
 # sshpass is used during `oos env create` to configure passwordless access to the target host
 dnf install sshpass
-oos env manage -r 24.03-lts-sp4 -i TARGET_MACHINE_IP -p TARGET_MACHINE_PASSWD -n test-oos
+oos env manage -r 24.03-lts-sp5 -i TARGET_MACHINE_IP -p TARGET_MACHINE_PASSWD -n test-oos
 ```
 
 Replace `TARGET_MACHINE_IP` with the target machine IP and `TARGET_MACHINE_PASSWD` with the target machine password. For specific parameters, use the `oos env manage --help` command to check.
