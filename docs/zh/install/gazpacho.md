@@ -364,6 +364,8 @@ Keystone 是 OpenStack 提供的鉴权服务，是整个 OpenStack 的入口，�
     # /etc/httpd/conf/httpd.conf 修改（不存在则新增）：ServerName controller
     ln -s /usr/share/keystone/wsgi-keystone.conf /etc/httpd/conf.d/
     systemctl enable --now httpd.service
+    systemctl enable --now openstack-keystone-admin.service
+    systemctl enable --now openstack-keystone-public.service
     ```
 
 8. 创建环境变量配置
@@ -1562,6 +1564,7 @@ Neutron 是 OpenStack 的网络服务，提供虚拟交换机、IP 路由、DHCP
 3. 创建 provider 网桥（同 Controller 节点）
 
     ```shell
+    systemctl enable --now openvswitch.service
     ovs-vsctl add-br br-provider
     ovs-vsctl add-port br-provider PROVIDER_INTERFACE_NAME
     ```
@@ -1978,6 +1981,7 @@ Swift 是 OpenStack 的对象存储服务，提供对象、容器的存储。
 4. 生成 ring 并分发到各节点
 
     ```shell
+    cd /etc/swift
     # 每类型 storage 用官方端口：account 6202 / container 6201 / object 6200
     swift-ring-builder account.builder create 10 3 1
     swift-ring-builder container.builder create 10 3 1
@@ -1995,6 +1999,7 @@ Swift 是 OpenStack 的对象存储服务，提供对象、容器的存储。
 
     ***注意（关键）***
 
+    - **生成 ring 前需先执行 `cd /etc/swift`**：`swift-ring-builder` 会在当前目录生成 `.builder`/`.ring.gz`，否则后续 `scp /etc/swift/...` 找不到文件；若已在其他目录生成，可执行 `mv ./*.{builder,ring.gz} /etc/swift/`。
     - **ring 与 bind_port 必须一一对应官方端口（6202/6201/6200）**：不能统一用一个端口，否则 container 操作 503。
 
 5. 启动服务
