@@ -362,6 +362,8 @@ Keystone is the OpenStack identity service and the entry point for the entire Op
     # Modify /etc/httpd/conf/httpd.conf (add the line if it does not exist): ServerName controller
     ln -s /usr/share/keystone/wsgi-keystone.conf /etc/httpd/conf.d/
     systemctl enable --now httpd.service
+    systemctl enable --now openstack-keystone-admin.service
+    systemctl enable --now openstack-keystone-public.service
     ```
 
 8. Create the environment variable file.
@@ -1560,6 +1562,7 @@ Neutron is the OpenStack networking service. It provides virtual switches, IP ro
 3. Create the provider bridge (same as the controller node).
 
     ```shell
+    systemctl enable --now openvswitch.service
     ovs-vsctl add-br br-provider
     ovs-vsctl add-port br-provider PROVIDER_INTERFACE_NAME
     ```
@@ -1977,6 +1980,7 @@ Swift is the OpenStack object storage service. It stores objects and containers.
 4. Generate the rings and distribute them to each node.
 
     ```shell
+    cd /etc/swift
     # Use the official ports for each storage type: account 6202 / container 6201 / object 6200.
     swift-ring-builder account.builder create 10 3 1
     swift-ring-builder container.builder create 10 3 1
@@ -1994,6 +1998,7 @@ Swift is the OpenStack object storage service. It stores objects and containers.
 
     ***Important note***
 
+    - **Run `cd /etc/swift` before generating the rings.** `swift-ring-builder` creates `.builder`/`.ring.gz` files in the current directory; otherwise the subsequent `scp /etc/swift/...` cannot find the files. If they were generated in another directory, run `mv ./*.{builder,ring.gz} /etc/swift/`.
     - **The ring and bind_port must correspond to the official ports (6202/6201/6200).** Do not use a single port for all services; otherwise container operations return 503.
 
 5. Start the service.
