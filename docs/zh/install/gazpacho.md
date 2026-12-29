@@ -2,7 +2,7 @@
 
 [TOC]
 
-本文档是基于 openEuler 24.03 LTS SP4 的 OpenStack **2026.1 Gazpacho** 部署指南，在阅读过程中，如果您有任何疑问或者发现任何问题，请咨询部署维护人员。
+本文档是基于 openEuler 24.03 LTS SP5 的 OpenStack **2026.1 Gazpacho** 部署指南，在阅读过程中，如果您有任何疑问或者发现任何问题，请咨询部署维护人员。
 
 **约定**
 
@@ -47,7 +47,7 @@ OpenStack 提供多种部署方式，本文档采用 **基于 RPM 手动部署**
 
 本文档基于 OpenStack 经典的三节点环境进行部署，三个节点分别是控制节点(Controller)、计算节点(Compute)、存储节点(Storage)。其中存储节点一般只部署存储服务，在资源有限的情况下，可以不单独部署该节点，把存储节点上的服务部署到计算节点即可。
 
-首先准备三个 openEuler 24.03 LTS SP4 环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP4/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP4/virtual_machine_img/)。
+首先准备三个 openEuler 24.03 LTS SP5 环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/virtual_machine_img/)。
 
 下面的安装按照如下拓扑进行：
 
@@ -69,7 +69,7 @@ storage：   192.168.0.4   （管理网 ens33；存储数据盘 /dev/sdb）
 
 在正式部署之前，需要对每个节点做如下配置和检查：
 
-#### 配置 openEuler 24.03 LTS SP4 yum 源（Gazpacho 多版本源）
+#### 配置 openEuler 24.03 LTS SP5 yum 源（Gazpacho 多版本源）
 
 本文档使用 Gazpacho 多版本源（EPOL Multi-Version），源内提供全部 Gazpacho 服务包。**三个节点**均需配置。
 
@@ -77,10 +77,10 @@ storage：   192.168.0.4   （管理网 ens33；存储数据盘 /dev/sdb）
 cat > /etc/yum.repos.d/openstack-gazpacho.repo << EOF
 [openstack-gazpacho]
 name=openstack-gazpacho
-baseurl=https://eulermaker.openeuler.openatom.cn/api/ems3/repositories/openEuler_24.03_LTS_SP4_Epol_Multi-Version_OpenStack_Gazpacho/openEuler%3A24.03-LTS-SP4/\$basearch/
+baseurl=https://eulermaker.openeuler.openatom.cn/api/ems3/repositories/openEuler_24.03_LTS_SP5_Epol_Multi-Version_OpenStack_Gazpacho/openEuler%3A24.03-LTS-SP5/\$basearch/
 enabled=1
 gpgcheck=1
-gpgkey=https://repo.openeuler.org/openEuler-24.03-LTS-SP4/OS/\$basearch/RPM-GPG-KEY-openEuler
+gpgkey=https://repo.openeuler.org/openEuler-24.03-LTS-SP5/OS/\$basearch/RPM-GPG-KEY-openEuler
 EOF
 ```
 

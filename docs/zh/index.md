@@ -40,6 +40,7 @@ OpenStack SIG通过用户反馈等方式收集OpenStack版本需求，经过SIG�
 | openEuler 25.03         |        |       |       |        |          |         |      |      |     ●    |          |
 | openEuler 24.03 LTS SP2 |        |       |       |        |          |    ●    |      |      |     ●    |          |
 | openEuler 24.03 LTS SP4 |        |       |       |        |          |    ●    |      |      |     ●    |     ●    |
+| openEuler 24.03 LTS SP5 |        |       |       |        |          |         |      |      |     ●    |     ●    |
 
 |            | Queens | Rocky | Train | Victoria | Wallaby | Yoga | Antelope | Gazpacho |
 |:---------: |:------:|:-----:|:-----:|:--------:|:-------:|:----:|:--------:|:--------:|
@@ -149,6 +150,7 @@ SIG maintainer每半年也会例行审视当前maintainer列表，如果发现�
 |韩光宇|[`han-guangyu`](https://atomgit.com/han-guangyu)|<hanguangyu@uniontech.com>|统信软件|
 |王东兴|[`desert-sailor`](https://atomgit.com/desert-sailor)|<dongxing.wang_a@thundersoft.com>|创达奥思维|
 |郑挺|[`tzing_t`](https://atomgit.com/tzing_t)|<zhengting13@huawei.com>|华为|
+|陈智超|[`unac`](https://atomgit.com/unac)|<1317113781@qq.com>|华为|
 
 ## 如何贡献
 
@@ -185,5 +187,5 @@ SIG同时联合各大厂商、开发者，创建了一系列自研项目：
 
 ## 交流群
 
-添加小助手回复"加群"进入openEuler sig-OpenStack交流群  
+添加小助手回复"加群"进入openEuler sig-OpenStack交流群
 ![assistant](./img/wechat_group_assistant.jpg)

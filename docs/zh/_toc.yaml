@@ -16,8 +16,6 @@ sections:
         href: ./install/antelope.md
       - label: gazpacho
         href: ./install/gazpacho.md
-      - label: wallaby
-        href: ./install/wallaby.md
   - label: 自研特性
     sections:
       - label: 虚拟机高低优先级

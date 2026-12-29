@@ -40,6 +40,7 @@ OpenStack SIG collects OpenStack version requirements through user feedback and 
 | openEuler 25.03         |        |       |       |        |          |         |      |      |     ●    |          |
 | openEuler 24.03 LTS SP2 |        |       |       |        |          |    ●    |      |      |     ●    |          |
 | openEuler 24.03 LTS SP4 |        |       |       |        |          |    ●    |      |      |     ●    |     ●    |
+| openEuler 24.03 LTS SP5 |        |       |       |        |          |         |      |      |     ●    |     ●    |
 
 |            | Queens | Rocky | Train | Victoria | Wallaby | Yoga | Antelope | Gazpacho |
 |:---------: |:------:|:-----:|:-----:|:--------:|:-------:|:----:|:--------:|:--------:|
@@ -149,6 +150,7 @@ SIG maintainers also review the current maintainer list every six months. If con
 | `Han Guangyu` | [`han-guangyu`](https://atomgit.com/han-guangyu)|<hanguangyu@uniontech.com>|UnionTech Software|
 | `Wang Dongxing` | [`desert-sailor`](https://atomgit.com/desert-sailor)|<dongxing.wang_a@thundersoft.com>|Thundersoft|
 | `Zheng Ting` | [`tzing_t`](https://atomgit.com/tzing_t)|<zhengting13@huawei.com>|Huawei|
+| `Chen Zhichao` | [`unac`](https://atomgit.com/unac)|<1317113781@qq.com>|Huawei|
 
 ## How to Contribute
 

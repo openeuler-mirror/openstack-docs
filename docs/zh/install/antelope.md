@@ -2,7 +2,7 @@
 
 [TOC]
 
-本文档是 openEuler OpenStack SIG 编写的基于 |openEuler 24.03 LTS SP4 的 OpenStack 部署指南，内容由 SIG 贡献者提供。在阅读过程中，如果您有任何疑问或者发现任何问题，请[联系](https://www.openeuler.openatom.cn/zh/sig/sig-openstack)SIG维护人员，或者直接[提交issue](https://atomgit.com/openeuler/openstack/issues)
+本文档是 openEuler OpenStack SIG 编写的基于 |openEuler 24.03 LTS SP5 的 OpenStack 部署指南，内容由 SIG 贡献者提供。在阅读过程中，如果您有任何疑问或者发现任何问题，请[联系](https://www.openeuler.openatom.cn/zh/sig/sig-openstack)SIG维护人员，或者直接[提交issue](https://atomgit.com/openeuler/openstack/issues)
 
 **约定**
 
@@ -42,7 +42,7 @@ OpenStack SIG 提供了多种基于 openEuler 部署 OpenStack 的方法，以�
 
 本文档基于OpenStack经典的三节点环境进行部署，三个节点分别是控制节点(Controller)、计算节点(Compute)、存储节点(Storage)，其中存储节点一般只部署存储服务，在资源有限的情况下，可以不单独部署该节点，把存储节点上的服务部署到计算节点即可。
 
-首先准备三个|openEuler 24.03 LTS SP4环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/virtual_machine_img/)。
+首先准备三个|openEuler 24.03 LTS SP5环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/virtual_machine_img/)。
 
 下面的安装按照如下拓扑进行：
 
@@ -62,7 +62,7 @@ storage：   192.168.0.4
 
 在正式部署之前，需要对每个节点做如下配置和检查：
 
-1. 配置 |openEuler 24.03 LTS SP4 官方 yum 源，需要启用 EPOL 软件仓以支持 OpenStack
+1. 配置 |openEuler 24.03 LTS SP5 官方 yum 源，需要启用 EPOL 软件仓以支持 OpenStack
 
     ```shell
     yum update
@@ -77,10 +77,10 @@ storage：   192.168.0.4
 
     [EPOL]
     name=EPOL
-    baseurl=http://repo.openeuler.org/openEuler-24.03-LTS-SP4/EPOL/main/$basearch/
+    baseurl=http://repo.openeuler.org/openEuler-24.03-LTS-SP5/EPOL/main/$basearch/
     enabled=1
     gpgcheck=1
-    gpgkey=http://repo.openeuler.org/openEuler-24.03-LTS-SP4/OS/$basearch/RPM-GPG-KEY-openEuler
+    gpgkey=http://repo.openeuler.org/openEuler-24.03-LTS-SP5/OS/$basearch/RPM-GPG-KEY-openEuler
     EOF
     ```
 
@@ -203,8 +203,8 @@ MS Name/IP address         Stratum Poll Reach LastRx Last sample
     password for the root user. If you've just installed MariaDB, and
     haven't set the root password yet, you should just press enter here.
 
-    Enter current password for root (enter for none): 
-    
+    Enter current password for root (enter for none):
+
     #这里输入密码，由于我们是初始化DB，直接回车就行
 
     OK, successfully used password, moving on...
@@ -229,8 +229,8 @@ MS Name/IP address         Stratum Poll Reach LastRx Last sample
 
     Change the root password? [Y/n] Y
 
-    New password: 
-    Re-enter new password: 
+    New password:
+    Re-enter new password:
     Password updated successfully!
     Reloading privilege tables..
     ... Success!
@@ -413,7 +413,7 @@ Keystone是OpenStack提供的鉴权服务，是整个OpenStack的入口，提供
     ```shell
     #需要修改的配置文件路径
     vim /etc/httpd/conf/httpd.conf
-    
+
     #修改以下项，如果没有则新添加
     ServerName controller
     ```
@@ -713,7 +713,7 @@ Placement是OpenStack提供的资源调度组件，一般不面向用户，由No
 
     ```shell
     openstack user create --domain default --password-prompt placement
-    
+
     User Password:
     Repeat User Password:
     ```
@@ -766,7 +766,7 @@ Placement是OpenStack提供的资源调度组件，一般不面向用户，由No
         ```ini
         [api]
         auth_strategy = keystone
-        
+
         [keystone_authtoken]
         auth_url = http://controller:5000/v3
         memcached_servers = controller:11211
@@ -841,9 +841,9 @@ Placement是OpenStack提供的资源调度组件，一般不面向用户，由No
     ```
 
     注：当前环境中此问题可忽略，不影响运行。
-    
+
     - 针对placement API运行命令：
-    
+
         - 安装osc-placement插件：
 
         ```shell
@@ -860,7 +860,7 @@ Placement是OpenStack提供的资源调度组件，一般不面向用户，由No
         | DISK_GB                    |
         | FPGA                       |
         | ...                        |
-        
+
         openstack --os-placement-api-version 1.6 trait list --sort-column name
         +---------------------------------------+
         | name                                  |
@@ -901,12 +901,12 @@ Nova是OpenStack的计算服务，负责虚拟机的创建、发放等功能。
         IDENTIFIED BY 'NOVA_DBPASS';
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON nova_api.* TO 'nova'@'%' \
         IDENTIFIED BY 'NOVA_DBPASS';
-    
+
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON nova.* TO 'nova'@'localhost' \
         IDENTIFIED BY 'NOVA_DBPASS';
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON nova.* TO 'nova'@'%' \
         IDENTIFIED BY 'NOVA_DBPASS';
-    
+
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'localhost' \
         IDENTIFIED BY 'NOVA_DBPASS';
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'%' \
@@ -933,7 +933,7 @@ Nova是OpenStack的计算服务，负责虚拟机的创建、发放等功能。
 
     ```shell
     openstack user create --domain default --password-prompt nova
-    
+
     User Password:
     Repeat User Password:
     ```
@@ -985,25 +985,25 @@ Nova是OpenStack的计算服务，负责虚拟机的创建、发放等功能。
         ```
 
         替换`RABBIT_PASS`为RabbitMQ中openstack账户的密码。
-        
+
         - 在`[api_database]`和`[database]`部分，配置数据库入口：
 
         ```ini
         [api_database]
         connection = mysql+pymysql://nova:NOVA_DBPASS@controller/nova_api
-        
+
         [database]
         connection = mysql+pymysql://nova:NOVA_DBPASS@controller/nova
         ```
 
         替换`NOVA_DBPASS`为nova相关数据库的密码。
-        
+
         - 在`[api]`和`[keystone_authtoken]`部分，配置身份认证服务入口：
 
         ```ini
         [api]
         auth_strategy = keystone
-        
+
         [keystone_authtoken]
         auth_url = http://controller:5000/v3
         memcached_servers = controller:11211
@@ -1016,7 +1016,7 @@ Nova是OpenStack的计算服务，负责虚拟机的创建、发放等功能。
         ```
 
         替换`NOVA_PASS`为nova用户的密码。
-     
+
         - 在`[vnc]`部分，启用并配置远程控制台入口：
 
         ```ini
@@ -1275,10 +1275,10 @@ Nova是OpenStack的计算服务，负责虚拟机的创建、发放等功能。
             }
         ],
         "features": [
-    
+
         ],
         "tags": [
-    
+
         ]
     }
     ```
@@ -1395,7 +1395,7 @@ Neutron是OpenStack的网络服务，提供虚拟交换机、IP路由、DHCP等�
     ```
 
 3. 配置Neutron
-    
+
     - 修改/etc/neutron/neutron.conf
 
     ```ini
@@ -1440,7 +1440,7 @@ Neutron是OpenStack的网络服务，提供虚拟交换机、IP路由、DHCP等�
     ```
 
     - 配置ML2，ML2具体配置可以根据用户需求自行修改，本文使用的是provider network + linuxbridge**
-    
+
     - 修改/etc/neutron/plugins/ml2/ml2_conf.ini
 
     ```shell
@@ -1848,7 +1848,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```sql
     mysql -u root -p
-    
+
     MariaDB [(none)]> CREATE DATABASE ironic CHARACTER SET utf8;
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON ironic.* TO 'ironic'@'localhost' \
     IDENTIFIED BY 'IRONIC_DBPASS';
@@ -1870,7 +1870,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     openstack role add --project service --user ironic admin
     openstack service create --name ironic \
         --description "Ironic baremetal provisioning service" baremetal
-    
+
     openstack service create --name ironic-inspector --description     "Ironic inspector baremetal provisioning service" baremetal-introspection
     openstack user create --password IRONIC_INSPECTOR_PASS --email ironic_inspector@example.com ironic-inspector
     openstack role add --project service --user ironic-inspector admin
@@ -1901,7 +1901,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [database]
-    
+
     # The SQ LAlchemy connection string used to connect to the
     # database (string value)
     # connection = mysql+pymysql://ironic:IRONIC_DBPASS@DB_IP/ironic
@@ -1912,7 +1912,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [DEFAULT]
-    
+
     # A URL representing the messaging driver to use and its full
     # configuration. (string value)
     # transport_url = rabbit://RPC_USER:RPC_PASSWORD@RPC_HOST:RPC_PORT/
@@ -1920,7 +1920,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     ```
 
     用户也可自行使用json-rpc方式替换rabbitmq
-    
+
     - 配置ironic-api服务使用身份认证服务的凭证，替换**PUBLIC_IDENTITY_IP**为身份认证服务器的公共IP，替换**PRIVATE_IDENTITY_IP**为身份认证服务器的私有IP，替换     **IRONIC_PASS**为身份认证服务中**ironic**用户的密码，替换**RABBIT_PASS**为RabbitMQ中openstack账户的密码。：
 
     ```ini
@@ -1946,7 +1946,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     enabled_rescue_interfaces = no-rescue,agent
     isolinux_bin = /usr/share/syslinux/isolinux.bin
     logging_context_format_string = %(asctime)s.%(msecs)03d %(process)d %(levelname)s %(name)s [%(global_request_id)s %(request_id)s %     (user_identity)s] %(instance)s%(message)s
-    
+
     [keystone_authtoken]
     # Authentication type to load (string value)
     auth_type=password
@@ -1966,7 +1966,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     project_domain_name=Default
     # User's domain name (string value)
     user_domain_name=Default
-    
+
     [agent]
     deploy_logs_collect = always
     deploy_logs_local_path = /var/log/ironic/deploy
@@ -1975,25 +1975,25 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     stream_raw_images = false
     force_raw_images = false
     verify_ca = False
-    
+
     [oslo_concurrency]
-    
+
     [oslo_messaging_notifications]
     transport_url = rabbit://openstack:RABBIT_PASS@controller:5672/
     topics = notifications
     driver = messagingv2
-    
+
     [oslo_messaging_rabbit]
     amqp_durable_queues = True
     rabbit_ha_queues = True
-    
+
     [pxe]
     ipxe_enabled = false
     pxe_append_params = nofb nomodeset vga=normal coreos.autologin ipa-insecure=1
     image_cache_size = 204800
     tftp_root=/var/lib/tftpboot/cephfs/
     tftp_master_path=/var/lib/tftpboot/cephfs/master_images
-    
+
     [dhcp]
     dhcp_provider = none
     ```
@@ -2018,7 +2018,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [DEFAULT]
-    
+
     # IP address of this host. If unset, will determine the IP
     # programmatically. If unable to do so, will use "127.0.0.1".
     # (string value)
@@ -2030,7 +2030,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [database]
-    
+
     # The SQLAlchemy connection string to use to connect to the
     # database. (string value)
     connection = mysql+pymysql://ironic:IRONIC_DBPASS@controller/ironic
@@ -2040,7 +2040,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [DEFAULT]
-    
+
     # A URL representing the messaging driver to use and its full
     # configuration. (string value)
     transport_url = rabbit://openstack:RABBIT_PASS@controller:5672/
@@ -2067,11 +2067,11 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     网络服务部署在名为RegionOne的身份认证服务域中，仅在服务目录中注册公共端点接口
-    
+
     请求时使用特定的CA SSL证书进行HTTPS连接
-    
+
     与ironic-api服务配置相同的服务用户
-    
+
     动态密码认证插件基于其他选项发现合适的身份认证服务API版本
     ```
 
@@ -2079,7 +2079,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [neutron]
-    
+
     # Authentication type to load (string value)
     auth_type = password
     # Authentication URL (string value)
@@ -2103,7 +2103,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     # List of interfaces, in order of preference, for endpoint
     # URL. (list value)
     valid_interfaces=public
-    
+
     # 其他参考配置
     [glance]
     endpoint_override = http://controller:9292
@@ -2116,8 +2116,8 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     user_domain_name = default
     region_name = RegionOne
     project_name = service
-    
-    [service_catalog]  
+
+    [service_catalog]
     region_name = RegionOne
     project_domain_id = default
     user_domain_id = default
@@ -2182,9 +2182,9 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```sql
     # mysql -u root -p
-    
+
     MariaDB [(none)]> CREATE DATABASE ironic_inspector CHARACTER SET utf8;
-    
+
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON ironic_inspector.* TO 'ironic_inspector'@'localhost' \
     IDENTIFIED BY 'IRONIC_INSPECTOR_DBPASS';
     MariaDB [(none)]> GRANT ALL PRIVILEGES ON ironic_inspector.* TO 'ironic_inspector'@'%' \
@@ -2215,7 +2215,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     - 配置消息队列通信地址
 
     ```ini
-    [DEFAULT] 
+    [DEFAULT]
     transport_url = rabbit://openstack:RABBIT_PASS@controller:5672/
     ```
 
@@ -2223,7 +2223,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     ```ini
     [DEFAULT]
-    
+
     auth_strategy = keystone
     timeout = 900
     rootwrap_config = /etc/ironic-inspector/rootwrap.conf
@@ -2231,7 +2231,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     log_dir = /var/log/ironic-inspector
     state_path = /var/lib/ironic-inspector
     use_stderr = False
-    
+
     [ironic]
     api_endpoint = http://IRONIC_API_HOST_ADDRRESS:6385
     auth_type = password
@@ -2244,7 +2244,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     user_domain_name = Default
     username = IRONIC_SERVICE_USER_NAME
     password = IRONIC_SERVICE_USER_PASSWORD
-    
+
     [keystone_authtoken]
     auth_type = password
     auth_url = http://controller:5000
@@ -2257,7 +2257,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     region_name = RegionOne
     memcache_servers = controller:11211
     token_cache_time = 300
-    
+
     [processing]
     add_ports = active
     processing_hooks = $default_processing_hooks,local_link_connection,lldp_basic
@@ -2265,10 +2265,10 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     always_store_ramdisk_logs = true
     store_data =none
     power_off = false
-    
+
     [pxe_filter]
     driver = iptables
-    
+
     [capabilities]
     boot_mode=True
     ```
@@ -2282,14 +2282,14 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
     dhcp-range=192.168.0.40,192.168.0.50   #替换为实际dhcp地址范围
     bind-interfaces
     enable-tftp
-    
+
     dhcp-match=set:efi,option:client-arch,7
     dhcp-match=set:efi,option:client-arch,9
     dhcp-match=aarch64, option:client-arch,11
     dhcp-boot=tag:aarch64,grubaa64.efi
     dhcp-boot=tag:!aarch64,tag:efi,grubx64.efi
     dhcp-boot=tag:!aarch64,tag:!efi,pxelinux.0
-    
+
     tftp-root=/tftpboot                       #替换为实际tftpboot目录
     log-facility=/var/log/dnsmasq.log
     ```
@@ -2334,13 +2334,13 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
         ```ini
         Listen 8080
-        
+
         <VirtualHost *:8080>
             ServerName ironic.openeuler.com
-        
+
             ErrorLog "/var/log/httpd/openstack-ironic-httpd-error_log"
             CustomLog "/var/log/httpd/openstack-ironic-httpd-access_log" "%h %l %u %t \"%r\" %>s %b"
-        
+
             DocumentRoot "/var/lib/ironic/httproot"
             <Directory "/var/lib/ironic/httproot">
                 Options Indexes FollowSymLinks
@@ -2589,7 +2589,7 @@ Trove是OpenStack的数据库服务，如果用户使用OpenStack提供的数据
     user_domain_name = Default
     password = trove
     username = TROVE_PASS
-    
+
     [service_credentials]
     auth_url = http://controller:5000/v3/
     region_name = RegionOne
@@ -2644,7 +2644,7 @@ Trove是OpenStack的数据库服务，如果用户使用OpenStack提供的数据
     backup_docker_image = your-registry/your-repo/db-backup-mysql:1.1.0
     ```
 
-    **解释：** 
+    **解释：**
 
     > `guestagent`是trove中一个独立组件，需要预先内置到Trove通过Nova创建的虚拟机镜像中，在创建好数据库实例后，会起guestagent进程，负责通过消息队列（RabbitMQ）向Trove上报心跳，因此需要配置RabbitMQ的用户和密码信息。\
     > `transport_url` 为`RabbitMQ`连接信息，`RABBIT_PASS`替换为RabbitMQ的密码。\
@@ -2661,11 +2661,11 @@ Trove是OpenStack的数据库服务，如果用户使用OpenStack提供的数据
 
     ```shell
     # 配置服务自启
-    systemctl enable openstack-trove-api.service openstack-trove-taskmanager.service \ 
+    systemctl enable openstack-trove-api.service openstack-trove-taskmanager.service \
     openstack-trove-conductor.service
 
     # 启动服务
-    systemctl start openstack-trove-api.service openstack-trove-taskmanager.service \ 
+    systemctl start openstack-trove-api.service openstack-trove-taskmanager.service \
     openstack-trove-conductor.service
     ```
 
@@ -2693,13 +2693,13 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
     ```shell
     openstack endpoint create --region RegionOne object-store public http://controller:8080/v1/AUTH_%\(project_id\)s
     openstack endpoint create --region RegionOne object-store internal http://controller:8080/v1/AUTH_%\(project_id\)s
-    openstack endpoint create --region RegionOne object-store admin http://controller:8080/v1 
+    openstack endpoint create --region RegionOne object-store admin http://controller:8080/v1
     ```
 
 2. 安装Swift。
 
     ```shell
-    dnf install openstack-swift-proxy python3-swiftclient python3-keystoneclient \ 
+    dnf install openstack-swift-proxy python3-swiftclient python3-keystoneclient \
     python3-keystonemiddleware memcached
     ```
 
@@ -2781,19 +2781,19 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
     log file = /var/log/rsyncd.log
     pid file = /var/run/rsyncd.pid
     address = MANAGEMENT_INTERFACE_IP_ADDRESS
-    
+
     [account]
     max connections = 2
     path = /srv/node/
     read only = False
     lock file = /var/lock/account.lock
-    
+
     [container]
     max connections = 2
     path = /srv/node/
     read only = False
     lock file = /var/lock/container.lock
-    
+
     [object]
     max connections = 2
     path = /srv/node/
@@ -2853,8 +2853,8 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
 
     ```shell
     swift-ring-builder account.builder add --region 1 --zone 1 \
-    --ip STORAGE_NODE_MANAGEMENT_INTERFACE_IP_ADDRESS \ 
-    --port 6202  --device DEVICE_NAME \ 
+    --ip STORAGE_NODE_MANAGEMENT_INTERFACE_IP_ADDRESS \
+    --port 6202  --device DEVICE_NAME \
     --weight 100
     ```
 
@@ -2878,9 +2878,9 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
     ```
 
 2. 创建容器环。
-   
+
     切换到`/etc/swift`目录。
-    
+
     创建基础`container.builder`文件。
 
     ```shell
@@ -2891,18 +2891,18 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
 
     ```shell
     swift-ring-builder container.builder add --region 1 --zone 1 \
-    --ip STORAGE_NODE_MANAGEMENT_INTERFACE_IP_ADDRESS 
+    --ip STORAGE_NODE_MANAGEMENT_INTERFACE_IP_ADDRESS
     --port 6201 --device DEVICE_NAME \
     --weight 100
     ```
 
     > 替换STORAGE_NODE_MANAGEMENT_INTERFACE_IP_ADDRESS为存储节点上管理网络的IP地址。\
     > 替换DEVICE_NAME为同一存储节点上的存储设备名称。
-    
+
     ***注意***
 
     **对每个存储节点上的每个存储设备重复此命令**
-    
+
     验证容器环内容。
 
     ```shell
@@ -2916,9 +2916,9 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
     ```
 
 3. 创建对象环。
-   
+
     切换到`/etc/swift`目录。
-    
+
     创建基础`object.builder`文件。
 
     ```shell
@@ -2936,11 +2936,11 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
 
     > 替换STORAGE_NODE_MANAGEMENT_INTERFACE_IP_ADDRESS为存储节点上管理网络的IP地址。\
     > 替换DEVICE_NAME为同一存储节点上的存储设备名称。
-    
+
     ***注意***
 
     **对每个存储节点上的每个存储设备重复此命令**
-    
+
     验证对象环内容。
 
     ```shell
@@ -2972,7 +2972,7 @@ Swift 提供了弹性可伸缩、高可用的分布式对象存储服务，适�
     **用唯一值替换 test-hash**
 
     将swift.conf文件复制到/etc/swift每个存储节点和运行代理服务的任何其他节点上的目录。
-    
+
     在所有节点上，确保配置目录的正确所有权。
 
     ```shell
@@ -3239,7 +3239,7 @@ Gnocchi是一个开源的时间序列数据库，可以对接Ceilometer。
     ```
 
 2. 创建服务凭证以及API端点。
-    
+
     创建服务凭证。
 
     ```shell
@@ -3329,7 +3329,7 @@ Ceilometer是OpenStack中负责数据收集的服务。
     dnf install openstack-ceilometer-notification openstack-ceilometer-central
     ```
 
-3. 编辑配置文件/etc/ceilometer/pipeline.yaml。 
+3. 编辑配置文件/etc/ceilometer/pipeline.yaml。
 
     ```yaml
     publishers:
@@ -3420,7 +3420,7 @@ Ceilometer是OpenStack中负责数据收集的服务。
     systemctl start openstack-ceilometer-compute.service
     systemctl enable openstack-ceilometer-ipmi.service         # 可选
     systemctl start openstack-ceilometer-ipmi.service          # 可选
-    
+
     # 重启nova-compute服务
     systemctl restart openstack-nova-compute.service
     ```
@@ -3606,14 +3606,14 @@ Tempest是OpenStack的集成测试服务，如果用户需要全面自动化测�
     打开`/usr/local/etc/oos/oos.conf`文件，修改配置为您拥有的华为云资源信息，AK/SK是用户的华为云登录密钥，其他配置保持默认即可（默认使用新加坡region），需要提前在云上创建对应的资源，包括：
 
     - 一个安全组，名字默认是`oos`
-    - 一个openEuler镜像，名称格式是openEuler-%(release)s-%(arch)s，例如`openEuler-24.03-sp4-arm64`
+    - 一个openEuler镜像，名称格式是openEuler-%(release)s-%(arch)s，例如`openEuler-24.03-sp5-arm64`
     - 一个VPC，名称是`oos_vpc`
     - 该VPC下面两个子网，名称是`oos_subnet1`、`oos_subnet2`
 
     ```ini
     [huaweicloud]
-    ak = 
-    sk = 
+    ak =
+    sk =
     region = ap-southeast-3
     root_volume_size = 100
     data_volume_size = 100
@@ -3667,12 +3667,12 @@ Tempest是OpenStack的集成测试服务，如果用户需要全面自动化测�
     | swift_storage_devices  | swift使用的卷设备名 |
     | kolla_openeuler_plugin | 是否启用kolla plugin。设置为True，kolla将支持部署openEuler容器(只在openEuler LTS上支持) |
 
-4. 华为云上面创建一台|openEuler 24.03 LTS SP4的x86_64虚拟机，用于部署`all in one` 的 OpenStack
+4. 华为云上面创建一台|openEuler 24.03 LTS SP5的x86_64虚拟机，用于部署`all in one` 的 OpenStack
 
     ```shell
     # sshpass在`oos env create`过程中被使用，用于配置对目标虚拟机的免密访问
     dnf install sshpass
-    oos env create -r 24.03-lts-sp4 -f small -a x86 -n test-oos all_in_one
+    oos env create -r 24.03-lts-sp5 -f small -a x86 -n test-oos all_in_one
     ```
 
     具体的参数可以使用`oos env create --help`命令查看
@@ -3714,7 +3714,7 @@ Tempest是OpenStack的集成测试服务，如果用户需要全面自动化测�
 ```shell
 # sshpass在`oos env create`过程中被使用，用于配置对目标主机的免密访问
 dnf install sshpass
-oos env manage -r 24.03-lts-sp4 -i TARGET_MACHINE_IP -p TARGET_MACHINE_PASSWD -n test-oos
+oos env manage -r 24.03-lts-sp5 -i TARGET_MACHINE_IP -p TARGET_MACHINE_PASSWD -n test-oos
 ```
 
 替换`TARGET_MACHINE_IP`为目标机ip、`TARGET_MACHINE_PASSWD`为目标机密码。具体的参数可以使用`oos env manage --help`命令查看。
