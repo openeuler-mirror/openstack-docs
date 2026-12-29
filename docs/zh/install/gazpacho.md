@@ -2,7 +2,7 @@
 
 [TOC]
 
-本文档是基于 openEuler 24.03 LTS SP4 的 OpenStack **2026.1 Gazpacho** 部署指南，在阅读过程中，如果您有任何疑问或者发现任何问题，请咨询部署维护人员。
+本文档是基于 openEuler 24.03 LTS SP5 的 OpenStack **2026.1 Gazpacho** 部署指南，在阅读过程中，如果您有任何疑问或者发现任何问题，请咨询部署维护人员。
 
 **约定**
 
@@ -47,7 +47,7 @@ OpenStack 提供多种部署方式，本文档采用 **基于 RPM 手动部署**
 
 本文档基于 OpenStack 经典的三节点环境进行部署，三个节点分别是控制节点(Controller)、计算节点(Compute)、存储节点(Storage)。其中存储节点一般只部署存储服务，在资源有限的情况下，可以不单独部署该节点，把存储节点上的服务部署到计算节点即可。
 
-首先准备三个 openEuler 24.03 LTS SP4 环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP4/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP4/virtual_machine_img/)。
+首先准备三个 openEuler 24.03 LTS SP5 环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/virtual_machine_img/)。
 
 下面的安装按照如下拓扑进行：
 
@@ -69,7 +69,7 @@ storage：   192.168.0.4   （管理网 ens33；存储数据盘 /dev/sdb）
 
 在正式部署之前，需要对每个节点做如下配置和检查：
 
-#### 配置 openEuler 24.03 LTS SP4 yum 源（Gazpacho 多版本源）
+#### 配置 openEuler 24.03 LTS SP5 yum 源（Gazpacho 多版本源）
 
 本文档使用 Gazpacho 多版本源（EPOL Multi-Version），源内提供全部 Gazpacho 服务包。**三个节点**均需配置。
 
@@ -77,10 +77,10 @@ storage：   192.168.0.4   （管理网 ens33；存储数据盘 /dev/sdb）
 cat > /etc/yum.repos.d/openstack-gazpacho.repo << EOF
 [openstack-gazpacho]
 name=openstack-gazpacho
-baseurl=https://eulermaker.openeuler.openatom.cn/api/ems3/repositories/openEuler_24.03_LTS_SP4_Epol_Multi-Version_OpenStack_Gazpacho/openEuler%3A24.03-LTS-SP4/\$basearch/
+baseurl=https://eulermaker.openeuler.openatom.cn/api/ems3/repositories/openEuler_24.03_LTS_SP5_Epol_Multi-Version_OpenStack_Gazpacho/openEuler%3A24.03-LTS-SP5/\$basearch/
 enabled=1
 gpgcheck=1
-gpgkey=https://repo.openeuler.org/openEuler-24.03-LTS-SP4/OS/\$basearch/RPM-GPG-KEY-openEuler
+gpgkey=https://repo.openeuler.org/openEuler-24.03-LTS-SP5/OS/\$basearch/RPM-GPG-KEY-openEuler
 EOF
 ```
 
@@ -364,6 +364,8 @@ Keystone 是 OpenStack 提供的鉴权服务，是整个 OpenStack 的入口，�
     # /etc/httpd/conf/httpd.conf 修改（不存在则新增）：ServerName controller
     ln -s /usr/share/keystone/wsgi-keystone.conf /etc/httpd/conf.d/
     systemctl enable --now httpd.service
+    systemctl enable --now openstack-keystone-admin.service
+    systemctl enable --now openstack-keystone-public.service
     ```
 
 8. 创建环境变量配置
@@ -1562,6 +1564,7 @@ Neutron 是 OpenStack 的网络服务，提供虚拟交换机、IP 路由、DHCP
 3. 创建 provider 网桥（同 Controller 节点）
 
     ```shell
+    systemctl enable --now openvswitch.service
     ovs-vsctl add-br br-provider
     ovs-vsctl add-port br-provider PROVIDER_INTERFACE_NAME
     ```
@@ -1978,6 +1981,7 @@ Swift 是 OpenStack 的对象存储服务，提供对象、容器的存储。
 4. 生成 ring 并分发到各节点
 
     ```shell
+    cd /etc/swift
     # 每类型 storage 用官方端口：account 6202 / container 6201 / object 6200
     swift-ring-builder account.builder create 10 3 1
     swift-ring-builder container.builder create 10 3 1
@@ -1995,6 +1999,7 @@ Swift 是 OpenStack 的对象存储服务，提供对象、容器的存储。
 
     ***注意（关键）***
 
+    - **生成 ring 前需先执行 `cd /etc/swift`**：`swift-ring-builder` 会在当前目录生成 `.builder`/`.ring.gz`，否则后续 `scp /etc/swift/...` 找不到文件；若已在其他目录生成，可执行 `mv ./*.{builder,ring.gz} /etc/swift/`。
     - **ring 与 bind_port 必须一一对应官方端口（6202/6201/6200）**：不能统一用一个端口，否则 container 操作 503。
 
 5. 启动服务

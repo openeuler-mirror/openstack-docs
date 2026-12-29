@@ -2,7 +2,7 @@
 
 [TOC]
 
-This document is the OpenStack **2026.1 Gazpacho** deployment guide based on openEuler 24.03 LTS SP4. If you have any questions or find any issues while reading, please contact the deployment and maintenance personnel.
+This document is the OpenStack **2026.1 Gazpacho** deployment guide based on openEuler 24.03 LTS SP5. If you have any questions or find any issues while reading, please contact the deployment and maintenance personnel.
 
 **Conventions**
 
@@ -47,7 +47,7 @@ OpenStack supports multiple deployment methods. This document uses **manual RPM-
 
 This document is based on a classic three-node OpenStack environment. The three nodes are the controller node, compute node, and storage node. The storage node usually runs only storage services. If resources are limited, you can deploy the storage services on the compute node instead.
 
-First prepare three openEuler 24.03 LTS SP4 environments. Download the appropriate image and install it according to your environment: [ISO image](https://repo.openeuler.org/openEuler-24.03-LTS-SP4/ISO/), [qcow2 image](https://repo.openeuler.org/openEuler-24.03-LTS-SP4/virtual_machine_img/).
+First prepare three openEuler 24.03 LTS SP5 environments. Download the appropriate image and install it according to your environment: [ISO image](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/ISO/), [qcow2 image](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/virtual_machine_img/).
 
 The installation follows the topology below:
 
@@ -69,7 +69,7 @@ The three-node service topology in this document is as follows:
 
 Before formal deployment, perform the following configuration and checks on each node:
 
-#### Configure the openEuler 24.03 LTS SP4 Yum Repository (Gazpacho Multi-Version Repository)
+#### Configure the openEuler 24.03 LTS SP5 Yum Repository (Gazpacho Multi-Version Repository)
 
 This document uses the Gazpacho multi-version repository (EPOL Multi-Version), which provides all Gazpacho service packages. **All three nodes** must be configured.
 
@@ -77,10 +77,10 @@ This document uses the Gazpacho multi-version repository (EPOL Multi-Version), w
 cat > /etc/yum.repos.d/openstack-gazpacho.repo << EOF
 [openstack-gazpacho]
 name=openstack-gazpacho
-baseurl=https://eulermaker.openeuler.openatom.cn/api/ems3/repositories/openEuler_24.03_LTS_SP4_Epol_Multi-Version_OpenStack_Gazpacho/openEuler%3A24.03-LTS-SP4/\$basearch/
+baseurl=https://eulermaker.openeuler.openatom.cn/api/ems3/repositories/openEuler_24.03_LTS_SP5_Epol_Multi-Version_OpenStack_Gazpacho/openEuler%3A24.03-LTS-SP5/\$basearch/
 enabled=1
 gpgcheck=1
-gpgkey=https://repo.openeuler.org/openEuler-24.03-LTS-SP4/OS/\$basearch/RPM-GPG-KEY-openEuler
+gpgkey=https://repo.openeuler.org/openEuler-24.03-LTS-SP5/OS/\$basearch/RPM-GPG-KEY-openEuler
 EOF
 ```
 
@@ -362,6 +362,8 @@ Keystone is the OpenStack identity service and the entry point for the entire Op
     # Modify /etc/httpd/conf/httpd.conf (add the line if it does not exist): ServerName controller
     ln -s /usr/share/keystone/wsgi-keystone.conf /etc/httpd/conf.d/
     systemctl enable --now httpd.service
+    systemctl enable --now openstack-keystone-admin.service
+    systemctl enable --now openstack-keystone-public.service
     ```
 
 8. Create the environment variable file.
@@ -1560,6 +1562,7 @@ Neutron is the OpenStack networking service. It provides virtual switches, IP ro
 3. Create the provider bridge (same as the controller node).
 
     ```shell
+    systemctl enable --now openvswitch.service
     ovs-vsctl add-br br-provider
     ovs-vsctl add-port br-provider PROVIDER_INTERFACE_NAME
     ```
@@ -1977,6 +1980,7 @@ Swift is the OpenStack object storage service. It stores objects and containers.
 4. Generate the rings and distribute them to each node.
 
     ```shell
+    cd /etc/swift
     # Use the official ports for each storage type: account 6202 / container 6201 / object 6200.
     swift-ring-builder account.builder create 10 3 1
     swift-ring-builder container.builder create 10 3 1
@@ -1994,6 +1998,7 @@ Swift is the OpenStack object storage service. It stores objects and containers.
 
     ***Important note***
 
+    - **Run `cd /etc/swift` before generating the rings.** `swift-ring-builder` creates `.builder`/`.ring.gz` files in the current directory; otherwise the subsequent `scp /etc/swift/...` cannot find the files. If they were generated in another directory, run `mv ./*.{builder,ring.gz} /etc/swift/`.
     - **The ring and bind_port must correspond to the official ports (6202/6201/6200).** Do not use a single port for all services; otherwise container operations return 503.
 
 5. Start the service.
