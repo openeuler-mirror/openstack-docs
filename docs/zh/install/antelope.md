@@ -8,9 +8,7 @@ priority: 0.8
 
 # OpenStack Antelope 部署指南
 
-[TOC]
-
-本文档是 openEuler OpenStack SIG 编写的基于 |openEuler 24.03 LTS SP5 的 OpenStack 部署指南，内容由 SIG 贡献者提供。在阅读过程中，如果您有任何疑问或者发现任何问题，请[联系](https://www.openeuler.openatom.cn/zh/sig/sig-openstack)SIG维护人员，或者直接[提交issue](https://atomgit.com/openeuler/openstack/issues)
+本文档是 openEuler OpenStack SIG 编写的基于 openEuler 24.03 LTS SP5 的 OpenStack 部署指南，内容由 SIG 贡献者提供。在阅读过程中，如果您有任何疑问或者发现任何问题，请[联系](https://www.openeuler.openatom.cn/zh/sig/sig-openstack)SIG维护人员，或者直接[提交issue](https://atomgit.com/openeuler/openstack/issues)
 
 **约定**
 
@@ -50,7 +48,7 @@ OpenStack SIG 提供了多种基于 openEuler 部署 OpenStack 的方法，以�
 
 本文档基于OpenStack经典的三节点环境进行部署，三个节点分别是控制节点(Controller)、计算节点(Compute)、存储节点(Storage)，其中存储节点一般只部署存储服务，在资源有限的情况下，可以不单独部署该节点，把存储节点上的服务部署到计算节点即可。
 
-首先准备三个|openEuler 24.03 LTS SP5环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/virtual_machine_img/)。
+首先准备三个 openEuler 24.03 LTS SP5 环境，根据您的环境，下载对应的镜像并安装即可：[ISO镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/ISO/)、[qcow2镜像](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/virtual_machine_img/)。
 
 下面的安装按照如下拓扑进行：
 
@@ -70,7 +68,7 @@ storage：   192.168.0.4
 
 在正式部署之前，需要对每个节点做如下配置和检查：
 
-1. 配置 |openEuler 24.03 LTS SP5 官方 yum 源，需要启用 EPOL 软件仓以支持 OpenStack
+1. 配置 openEuler 24.03 LTS SP5 官方 yum 源，需要启用 EPOL 软件仓以支持 OpenStack
 
     ```shell
     yum update
@@ -3675,7 +3673,7 @@ Tempest是OpenStack的集成测试服务，如果用户需要全面自动化测�
     | swift_storage_devices  | swift使用的卷设备名 |
     | kolla_openeuler_plugin | 是否启用kolla plugin。设置为True，kolla将支持部署openEuler容器(只在openEuler LTS上支持) |
 
-4. 华为云上面创建一台|openEuler 24.03 LTS SP5的x86_64虚拟机，用于部署`all in one` 的 OpenStack
+4. 华为云上面创建一台openEuler 24.03 LTS SP5的x86_64虚拟机，用于部署`all in one` 的 OpenStack
 
     ```shell
     # sshpass在`oos env create`过程中被使用，用于配置对目标虚拟机的免密访问

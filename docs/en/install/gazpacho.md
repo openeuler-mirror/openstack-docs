@@ -8,8 +8,6 @@ priority: 0.8
 
 # OpenStack Gazpacho Deployment Guide (Three Nodes)
 
-[TOC]
-
 This document is the OpenStack **2026.1 Gazpacho** deployment guide based on openEuler 24.03 LTS SP5. If you have any questions or find any issues while reading, please contact the deployment and maintenance personnel.
 
 **Conventions**
