@@ -1,3 +1,11 @@
+---
+description: Summarizes OpenStack security best practices and concepts for assessing risks and implementing controls across systems, networks, and data.
+keywords: [OpenStack, cloud security, security guide, threat protection, best practices]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # OpenStack Security Guide
 
 This document is translated from the [Upstream Security Guide](https://docs.openstack.net.cn/security-guide/)
@@ -254,7 +262,7 @@ The OpenStack Security Guide is the product of five days of collaboration by man
 
 The OpenStack security group would like to thank the following organizations for their contributions to the publication of this book. These organizations are:
 
-![../_images/book-sprint-all-logos.png](https://docs.openstack.org/security-guide/_images/book-sprint-all-logos.png)
+![Logos of organizations that contributed to the OpenStack Security Guide](https://docs.openstack.org/security-guide/_images/book-sprint-all-logos.png)
 
 ### Why and how we wrote this book
 
@@ -381,7 +389,7 @@ In this document, we treat community and hybrid clouds similarly, explicitly add
 
 OpenStack uses a modular architecture, providing a set of core services to facilitate scalability and elasticity as core design principles. This chapter briefly reviews OpenStack components, their use cases, and security considerations.
 
-[![./img/security/architecture_diagram.png](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)
+[![OpenStack core service architecture and component relationships](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)
 
 ### Compute
 
@@ -466,7 +474,7 @@ Although you may want to further subdivide these domains (we will discuss where 
 
 We chose these security domains because they can be mapped independently or combined to represent most possible trust zones in a given OpenStack deployment. For example, some deployment topologies may consist of a combination of guest and data domains on one physical network, while other topologies keep these domains separate. In each case, the cloud operator should be aware of appropriate security concerns. Security domains should be mapped for specific OpenStack deployment topologies. Domains and their trust requirements depend on whether the cloud instance is a public, private, or hybrid cloud.
 
-![../_images/untrusted_trusted.png](https://docs.openstack.org/security-guide/_images/untrusted_trusted.png)
+![Trust boundaries between the public, guest, management, and data security domains](https://docs.openstack.org/security-guide/_images/untrusted_trusted.png)
 
 #### Public
 
@@ -496,11 +504,11 @@ The trust level for this network largely depends on deployment decisions, so we 
 
 Bridges are components that exist in multiple security domains. Components that bridge security domains with different trust levels or authentication requirements must be carefully configured. These bridges are often weak points in the network architecture. Bridges should always be configured to meet the highest trust level security requirements of any domain they bridge. In many cases, due to the possibility of attack, security controls for bridges should be a primary concern.
 
-![../_images/bridging_security_domains_1.png](https://docs.openstack.org/security-guide/_images/bridging_security_domains_1.png)
+![Compute node and API endpoint bridging security domains with different trust levels](https://docs.openstack.org/security-guide/_images/bridging_security_domains_1.png)
 
 The figure above shows a compute node bridging the data and management domains; therefore, the compute node should be configured to meet the security requirements of the management domain. Similarly, the API endpoint in this figure is bridging the untrusted public domain and the management domain, and should be configured to prevent attacks from propagating from the public domain to the management domain.
 
-![../_images/bridging_domains_clouduser.png](https://docs.openstack.org/security-guide/_images/bridging_domains_clouduser.png)
+![Cloud user and API endpoint connections across public, management, and data domains](https://docs.openstack.org/security-guide/_images/bridging_domains_clouduser.png)
 
 In some cases, developers may want to consider protecting bridges to a higher standard than any domain they reside in. Given the API endpoint example above, an attacker could target the API endpoint from the public domain, exploiting it to compromise or access the management domain.
 
@@ -534,7 +542,7 @@ These attackers act alone, appearing in various forms, such as rogue or maliciou
 
 Automated vulnerability scanning/exploitation. Non-targeted attacks. Typically, only a nuisance from one of these actors, a compromise can pose a significant risk to an organization's reputation.
 
-![../_images/threat_actors.png](https://docs.openstack.org/security-guide/_images/threat_actors.png)
+![Cloud threat actors classified by capability and motivation](https://docs.openstack.org/security-guide/_images/threat_actors.png)
 
 #### Public and private cloud considerations
 
@@ -552,7 +560,7 @@ Potential outbound abuse in cloud deployments should be carefully considered. Wh
 
 The figure shows the typical types of attacks that may be expected from the actors described in the previous section. Note that this figure does not preclude unexpected attack types.
 
-![../_images/high-capability.png](https://docs.openstack.org/security-guide/_images/high-capability.png)
+![Attack types associated with different threat actors](https://docs.openstack.org/security-guide/_images/high-capability.png)
 
 Attack types
 
@@ -790,7 +798,7 @@ A complete tutorial on secure boot deployment is beyond the scope of this book. 
 
 Nodes should be provisioned using Preboot Execution Environment (PXE). This significantly reduces the effort required to redeploy nodes. A typical process involves nodes receiving various boot stages from a server (i.e., the software executed gradually becomes more complex).
 
-![../_images/node-provisioning-pxe.png](https://docs.openstack.org/security-guide/_images/node-provisioning-pxe.png)
+![Node provisioning workflow integrating secure boot technologies with PXE](https://docs.openstack.org/security-guide/_images/node-provisioning-pxe.png)
 
 We recommend using a separate isolated network in the management security domain for provisioning. This network handles all PXE traffic, as well as subsequent boot stage downloads described above. Note that the node boot process starts with two insecure operations: DHCP and TFTP. The boot process then uses TLS to download the rest of the information needed to provision the node. This could be an operating system installer, a base installation managed by Chef or Puppet, or even a complete filesystem image written directly to disk.
 
@@ -1395,7 +1403,7 @@ For services deployed on management networks, the threat is not as clear due to 
 
 It is widely accepted that it is best practice to encrypt sensitive data as early as possible and decrypt as late as possible. Despite this best practice, it is common to see SSL/TLS proxies used in front of OpenStack services and clear communication used after, as follows:
 
-![../_images/secure-arch-ref-1.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-1.png)
+![SSL/TLS proxy in front of OpenStack services with cleartext traffic to backends](https://docs.openstack.org/security-guide/_images/secure-arch-ref-1.png)
 
 As shown in the figure above, some issues with using SSL/TLS proxies:
 
@@ -1409,7 +1417,7 @@ All of the above points are valid, but none of them prevent the use of SSL/TLS o
 
 #### SSL/TLS on the same physical host as the API endpoint
 
-![../_images/secure-arch-ref-2.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-2.png)
+![SSL/TLS proxy co-located with the API endpoint on the same physical host](https://docs.openstack.org/security-guide/_images/secure-arch-ref-2.png)
 
 This is very similar to the previous SSL/TLS proxy, but the SSL/TLS proxy is on the same physical system as the API endpoint. The API endpoint is configured to only listen on local network interfaces. All remote communication with the API endpoint goes through the SSL/TLS proxy. With this deployment model, we address many of the points in the SSL/TLS proxy: A well-performing, validated SSL implementation will be used. All services will use the same SSL proxy software, so API endpoint SSL configuration will be consistent. OpenStack service processes will not be able to directly access private keys used for SSL/TLS because you will run the SSL proxy as a different user and restrict access with permissions (and additional mandatory access controls like SELinux). Ideally, we would have the API endpoint listen on Unix sockets so we could use permissions and mandatory access controls to restrict access to it. Unfortunately, based on our testing, this does not currently seem to work in Eventlet. This is a good future development goal.
 
@@ -1417,13 +1425,13 @@ This is very similar to the previous SSL/TLS proxy, but the SSL/TLS proxy is on 
 
 What about high availability or load balancing deployments that need to inspect traffic? The previous deployment model (SSL/TLS on the same physical host as the API endpoint) does not allow deep packet inspection because traffic is encrypted. If you only need to inspect traffic for basic routing purposes, load balancers may not need access to unencrypted traffic. HAProxy is able to extract SSL/TLS session IDs during the handshake, which can then be used for session affinity (session ID configuration details here). HAProxy can also use TLS Server Name Indication (SNI) extension to determine where traffic should be routed (SNI configuration details here). These features may cover some of the most common load balancer needs. In this case, HAProxy will be able to pass HTTPS traffic directly to the API endpoint system:
 
-![../_images/secure-arch-ref-3.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-3.png)
+![HAProxy load balancer passing HTTPS traffic directly to an API endpoint](https://docs.openstack.org/security-guide/_images/secure-arch-ref-3.png)
 
 #### Encryption separation for external and internal environments
 
 What if you want encryption separation for external and internal environments? Public cloud providers may want their public-facing services (or proxies) to use certificates issued by a CA linked to a trusted root CA distributed in popular SSL/TLS web browser software. For internal services, they may instead want to use their own PKI to issue SSL/TLS certificates. This encryption separation can be achieved by terminating SSL at the network boundary and then re-encrypting with internally issued certificates. Traffic will be briefly unencrypted on the public-facing SSL/TLS proxy, but will never be transmitted as plaintext over the network. If deep packet inspection is truly needed on load balancers, the same re-encryption method used to achieve encryption separation can also be used. Below is what this deployment model looks like:
 
-![../_images/secure-arch-ref-4.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-4.png)
+![SSL/TLS architecture terminating and re-encrypting traffic at the network boundary](https://docs.openstack.org/security-guide/_images/secure-arch-ref-4.png)
 
 As with most things, there are trade-offs. The main trade-off is between security and performance. Encryption has a cost, but being hacked also has a cost. Security and performance requirements will vary for each deployment, so ultimately how SSL/TLS is used will be a personal decision.
 
@@ -2607,7 +2615,7 @@ In OpenStack, there is no general provision for fine-grained control over databa
 
 By default, each OpenStack service and its processes access the database using a shared set of credentials. This makes it particularly difficult to audit database operations and revoke access to the database for services and their processes.
 
-![../_images/databaseusername.png](https://docs.openstack.org/security-guide/_images/databaseusername.png)
+![OpenStack services using shared database credentials](https://docs.openstack.org/security-guide/_images/databaseusername.png)
 
 ##### Nova-conductor
 
@@ -2619,7 +2627,7 @@ We strongly recommend:
 - Use TLS to protect communication
 - Create unique database user accounts for each OpenStack service endpoint (as shown in the figure below)
 
-![../_images/databaseusernamessl.png](https://docs.openstack.org/security-guide/_images/databaseusernamessl.png)
+![Each service using a unique database account and TLS to access the database](https://docs.openstack.org/security-guide/_images/databaseusernamessl.png)
 
 #### Database authentication and access control
 
@@ -2698,7 +2706,7 @@ Nova-conductor receives requests via RPC and performs operations on behalf of th
 
 The advantage of this abstraction is that it restricts services to performing methods using parameters, similar to stored procedures, thereby preventing mass system direct access to or modification of database data. This is done without these procedures being stored or executed within the context or scope of the database itself, which is a common criticism of typical stored procedures.
 
-![../_images/novaconductor.png](https://docs.openstack.org/security-guide/_images/novaconductor.png)
+![Nova-conductor brokering communication between compute nodes and the database](https://docs.openstack.org/security-guide/_images/novaconductor.png)
 
 Unfortunately, this solution complicates the task of enabling finer-grained access control and auditing data access capabilities. Because the nova-conductor service receives requests via RPC, it highlights the importance of improving message-passing security. Any node with access to the message queue can execute the methods provided by nova-conductor and effectively modify the database.
 
@@ -3053,7 +3061,7 @@ This filter delegates instance creation based on conditions provided by users or
 
 Multiple filters can be applied simultaneously. For example, a filter is used to ensure that instances are created on members of a specific set of hosts, and the `ServerGroupAntiAffinity` filter is used to ensure that the same instance is not created on another set of specific hosts. `ServerGroupAffinity` These filters should be carefully analyzed to ensure they do not conflict with each other and cause rules that prevent instance creation.
 
-![../_images/filteringWorkflow1.png](https://docs.openstack.org/security-guide/_images/filteringWorkflow1.png)
+![Nova instance scheduling filter workflow and conflicting filter rules](https://docs.openstack.org/security-guide/_images/filteringWorkflow1.png)
 
 `GroupAffinity` and `GroupAntiAffinity` filters conflict and should not be enabled simultaneously.
 
@@ -3660,7 +3668,7 @@ Architecture diagrams show the logical layout of the system so that security rev
 
 This example shows the barbican architecture diagram:
 
-![../_images/security_review_barbican_architecture.png](https://docs.openstack.org/security-guide/_images/security_review_barbican_architecture.png)
+![Barbican service architecture showing component interactions and trust boundaries](https://docs.openstack.org/security-guide/_images/security_review_barbican_architecture.png)
 
 #### Data assets
 

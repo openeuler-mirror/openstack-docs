@@ -1,3 +1,11 @@
+---
+description: Explains how to install OpenStack on openEuler with DevStack, including repository setup, configuration steps, verified releases, and usage notes.
+keywords: [DevStack, OpenStack, openEuler, installation, cloud]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # Installing OpenStack Using DevStack
 
 [TOC]

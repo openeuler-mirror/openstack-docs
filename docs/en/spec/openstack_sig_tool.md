@@ -1,3 +1,10 @@
+---
+description: Introduces the background, goals, architecture, and core capabilities of the openEuler OpenStack development platform, also known as oos.
+keywords: [openEuler, OpenStack, oos, development platform, automation]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
 
 # openEuler OpenStack Development Platform
 

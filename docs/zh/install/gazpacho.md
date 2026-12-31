@@ -1,3 +1,11 @@
+---
+description: 提供基于 openEuler 24.03 LTS SP5 的 OpenStack 2026.1 Gazpacho 三节点部署指南，涵盖各核心服务的安装与配置。
+keywords: [OpenStack, Gazpacho, openEuler, 三节点部署, 云计算]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # OpenStack Gazpacho 部署指南（三节点）
 
 [TOC]

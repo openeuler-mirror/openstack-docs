@@ -1,3 +1,11 @@
+---
+description: Provides step-by-step instructions for deploying OpenStack Antelope on openEuler 24.03 LTS SP5, from preparation through service configuration and validation.
+keywords: [OpenStack, Antelope, openEuler, deployment guide, cloud computing]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # OpenStack Antelope Deployment Guide
 
 [TOC]
@@ -56,9 +64,9 @@ If your environment uses different IPs, please modify the configuration files ac
 
 The three-node service topology for this document is shown in the figures below (only including core services: Keystone, Glance, Nova, Cinder, Neutron. For other services, please refer to the specific deployment chapters):
 
-![topology1](./img/topology1.PNG)
-![topology2](./img/topology2.PNG)
-![topology3](./img/topology3.PNG)
+![Three-node topology showing the controller, compute, and storage nodes and their core services](./img/topology1.PNG)
+![Core services on the controller node, including database, messaging, Keystone, Nova, and Neutron](./img/topology2.PNG)
+![Compute and storage node services, including Nova, Neutron, Cinder Volume, and Cinder Backup](./img/topology3.PNG)
 
 Before formal deployment, the following configuration and checks need to be performed on each node:
 
@@ -2463,7 +2471,7 @@ Execute the following operations on the controller node.
 
     Generated error configuration file:
 
-    ![ironic-err](./img/ironic-err.png)
+    ![Incorrect arm64 grub.cfg highlighting x86 linuxefi and initrdefi commands](./img/ironic-err.png)
 
     As shown above, the commands to find vmlinux and ramdisk images in arm architecture are linux and initrd respectively. The red-highlighted commands in the figure above are for x86 architecture UEFI PXE boot.
 

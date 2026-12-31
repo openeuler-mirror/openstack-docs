@@ -1,3 +1,11 @@
+---
+title: OpenKite Development Standards
+description: Defines the OpenKite licensing terms, development conventions, and window control naming rules for consistent project implementation and collaboration.
+keywords: [OpenKite, development standards, naming convention, software license, C++]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.7
+---
 
 # 1. Preface
 

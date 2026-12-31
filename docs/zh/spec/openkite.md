@@ -1,3 +1,12 @@
+---
+title: OpenKite 开发规范
+description: 规定 OpenKite 项目的软件许可、开发规范与窗体控件命名约定，供开发者统一实现和协作。
+keywords: [OpenKite, 开发规范, 命名规范, 软件许可, C++]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.7
+---
+
 # 1、前序
 
 ## 1.1、 软件许可协议

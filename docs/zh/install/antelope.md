@@ -1,3 +1,11 @@
+---
+description: 提供基于 openEuler 24.03 LTS SP5 的 OpenStack Antelope 部署步骤，覆盖环境准备、核心服务配置与验证。
+keywords: [OpenStack, Antelope, openEuler, 部署指南, 云计算]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # OpenStack Antelope 部署指南
 
 [TOC]
@@ -56,9 +64,9 @@ storage：   192.168.0.4
 
 本文档的三节点服务拓扑如下图所示(只包含Keystone、Glance、Nova、Cinder、Neutron这几个核心服务，其他服务请参考具体部署章节)：
 
-![topology1](./img/topology1.PNG)
-![topology2](./img/topology2.PNG)
-![topology3](./img/topology3.PNG)
+![三节点部署拓扑：控制节点、计算节点和存储节点及核心服务关系](./img/topology1.PNG)
+![控制节点部署的数据库、消息队列、Keystone、Nova、Neutron 等核心服务](./img/topology2.PNG)
+![计算与存储节点部署的 Nova、Neutron 及 Cinder 服务](./img/topology3.PNG)
 
 在正式部署之前，需要对每个节点做如下配置和检查：
 
@@ -2462,7 +2470,7 @@ Ironic是OpenStack的裸金属服务，如果用户需要进行裸机部署则�
 
     生成的错误配置文件：
 
-    ![ironic-err](./img/ironic-err.png)
+    ![错误的 grub.cfg 中 linuxefi 和 initrdefi 命令被红框标出](./img/ironic-err.png)
 
     如上图所示，arm架构里寻找vmlinux和ramdisk镜像的命令分别是linux和initrd，上图所示的标红命令是x86架构下的uefi pxe启动。
 
