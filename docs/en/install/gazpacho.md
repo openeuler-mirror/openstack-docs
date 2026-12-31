@@ -1,3 +1,11 @@
+---
+description: Provides a three-node deployment guide for OpenStack 2026.1 Gazpacho on openEuler 24.03 LTS SP5, including installation and configuration of core services.
+keywords: [OpenStack, Gazpacho, openEuler, three-node deployment, cloud computing]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # OpenStack Gazpacho Deployment Guide (Three Nodes)
 
 [TOC]

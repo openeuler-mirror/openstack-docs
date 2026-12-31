@@ -1,3 +1,11 @@
+---
+description: 介绍 openEuler OpenStack SIG 的工作目标、组织活动、版本支持矩阵及参与方式，帮助开发者了解社区协作与版本规划。
+keywords: [openEuler, OpenStack SIG, 云计算, 版本支持, 社区协作]
+changefreq: monthly
+author: OpenStack SIG
+priority: 1.0
+---
+
 # openEuler OpenStack SIG
 
 ## SIG 工作目标和范围
@@ -188,4 +196,4 @@ SIG同时联合各大厂商、开发者，创建了一系列自研项目：
 ## 交流群
 
 添加小助手回复"加群"进入openEuler sig-OpenStack交流群
-![assistant](./img/wechat_group_assistant.jpg)
+![开源小助手微信二维码，用于加入 openEuler sig-OpenStack 交流群](./img/wechat_group_assistant.jpg)

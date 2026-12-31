@@ -1,3 +1,11 @@
+---
+description: 汇总 OpenStack 云平台的安全最佳实践与概念，帮助管理员识别风险并制定系统、网络和数据安全措施。
+keywords: [OpenStack, 云安全, 安全指南, 威胁防护, 最佳实践]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # OpenStack安全指南
 
 本文翻译自[上游安全指南](https://docs.openstack.net.cn/security-guide/)
@@ -254,7 +262,7 @@ root用户必须运行前缀为#提示符的命令。您还可以在这些命令
 
 OpenStack 安全组要感谢以下组织的贡献，他们为本书的出版做出了贡献。这些组织是：
 
-![../_images/book-sprint-all-logos.png](https://docs.openstack.org/security-guide/_images/book-sprint-all-logos.png)
+![参与编写 OpenStack 安全指南的组织徽标](https://docs.openstack.org/security-guide/_images/book-sprint-all-logos.png)
 
 ### 我们为什么以及如何写这本书
 
@@ -381,7 +389,7 @@ NIST将混合云定义为两个或多个不同的云基础设施（如私有云�
 
 OpenStack 采用模块化架构，提供一组核心服务，以促进可扩展性和弹性作为核心设计原则。本章简要回顾了 OpenStack 组件、它们的用例和安全注意事项。
 
-[![./img/security/architecture_diagram.png](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)
+[![OpenStack 核心服务架构与主要组件关系](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)](https://docs.openstack.org/security-guide/_images/marketecture-diagram.png)
 
 ### 计算
 
@@ -466,7 +474,7 @@ OpenStack 镜像服务（glance）提供磁盘镜像管理服务，包括镜像�
 
 我们之所以选择这些安全域，是因为它们可以独立映射，也可以组合起来，以表示给定 OpenStack  部署中大多数可能的信任区域。例如，某些部署拓扑可能由一个物理网络上的来宾域和数据域的组合组成，而其他拓扑则将这些域分开。在每种情况下，云操作员都应注意适当的安全问题。安全域应针对特定的 OpenStack 部署拓扑进行映射。域及其信任要求取决于云实例是公有云实例、私有云实例还是混合云实例。
 
-![../_images/untrusted_trusted.png](https://docs.openstack.org/security-guide/_images/untrusted_trusted.png)
+![OpenStack 公有、访客、管理和数据安全域之间的信任边界](https://docs.openstack.org/security-guide/_images/untrusted_trusted.png)
 
 #### 公共
 
@@ -496,11 +504,11 @@ OpenStack 镜像服务（glance）提供磁盘镜像管理服务，包括镜像�
 
 网桥是存在于多个安全域中的组件。必须仔细配置桥接具有不同信任级别或身份验证要求的安全域的任何组件。这些网桥通常是网络架构中的薄弱环节。桥接应始终配置为满足它所桥接的任何域的最高信任级别的安全要求。在许多情况下，由于攻击的可能性，桥接器的安全控制应该是主要关注点。
 
-![../_images/bridging_security_domains_1.png](https://docs.openstack.org/security-guide/_images/bridging_security_domains_1.png)
+![计算节点和 API 端点桥接不同可信级别的安全域](https://docs.openstack.org/security-guide/_images/bridging_security_domains_1.png)
 
 上图显示了桥接数据和管理域的计算节点;因此，应将计算节点配置为满足管理域的安全要求。同样，此图中的 API 端点正在桥接不受信任的公共域和管理域，应将其配置为防止从公共域传播到管理域的攻击。
 
-![../_images/bridging_domains_clouduser.png](https://docs.openstack.org/security-guide/_images/bridging_domains_clouduser.png)
+![云用户与 API 端点跨越公共、管理和数据安全域的连接关系](https://docs.openstack.org/security-guide/_images/bridging_domains_clouduser.png)
 
 在某些情况下，部署人员可能希望考虑将网桥保护到比它所在的任何域更高的标准。鉴于上述 API 端点示例，攻击者可能会从公共域以 API 端点为目标，利用它来入侵或访问管理域。
 
@@ -534,7 +542,7 @@ OpenStack的设计使得安全域的分离是很困难的。由于核心服务�
 
 自动漏洞扫描/利用。非针对性攻击。通常，只有这些行为者之一的滋扰、妥协才会对组织的声誉构成重大风险。
 
-![../_images/threat_actors.png](https://docs.openstack.org/security-guide/_images/threat_actors.png)
+![不同能力和动机的云威胁参与者分类](https://docs.openstack.org/security-guide/_images/threat_actors.png)
 
 #### 公有云和私有云注意事项
 
@@ -552,7 +560,7 @@ OpenStack的设计使得安全域的分离是很困难的。由于核心服务�
 
 该图显示了上一节中描述的参与者可能预期的典型攻击类型。请注意，此图不排除有不可预期的攻击类型。
 
-![../_images/high-capability.png](https://docs.openstack.org/security-guide/_images/high-capability.png)
+![不同威胁参与者可能实施的攻击类型及其关系](https://docs.openstack.org/security-guide/_images/high-capability.png)
 
 攻击类型 
 
@@ -790,7 +798,7 @@ OpenStack 通过两个渠道发布安全信息。
 
 节点应使用预引导执行环境（PXE）进行配置。这大大减少了重新部署节点所需的工作量。典型的过程涉及节点从服务器接收各种引导阶段（即执行的软件逐渐复杂）。
 
-![../_images/node-provisioning-pxe.png](https://docs.openstack.org/security-guide/_images/node-provisioning-pxe.png)
+![集成安全启动技术的节点 PXE 预配流程](https://docs.openstack.org/security-guide/_images/node-provisioning-pxe.png)
 
 我们建议在管理安全域中使用单独的隔离网络进行置备。此网络将处理所有 PXE 流量，以及上面描述的后续启动阶段下载。请注意，节点引导过程从两个不安全的操作开始：DHCP 和 TFTP。然后，引导过程使用 TLS  下载部署节点所需的其余信息。这可能是操作系统安装程序、由 Chef 或 Puppet 管理的基本安装，甚至是直接写入磁盘的完整文件系统映像。
 
@@ -1400,7 +1408,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 人们普遍认为，最好尽早加密敏感数据，并尽可能晚地解密。尽管有这种最佳实践，但在OpenStack服务前面使用SSL / TLS代理并在之后使用清晰的通信似乎是很常见的，如下所示：
 
-![../_images/secure-arch-ref-1.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-1.png)
+![SSL/TLS 代理位于 OpenStack 服务前端并向后端明文转发的架构](https://docs.openstack.org/security-guide/_images/secure-arch-ref-1.png)
 
 如上图所示，使用 SSL/TLS 代理的一些问题：
 
@@ -1414,7 +1422,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 #### 与 API 端点位于同一物理主机上的 SSL/TLS
 
-![../_images/secure-arch-ref-2.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-2.png)
+![SSL/TLS 代理与 API 端点部署在同一物理主机上的架构](https://docs.openstack.org/security-guide/_images/secure-arch-ref-2.png)
 
 这与前面的 SSL/TLS 代理非常相似，但 SSL/TLS 代理与 API 端点位于同一物理系统上。API 端点将配置为仅侦听本地网络接口。与 API  端点的所有远程通信都将通过 SSL/TLS 代理进行。通过此部署模型，我们将解决 SSL/TLS 代理中的许多要点：将使用性能良好的经过验证的  SSL 实现。所有服务都将使用相同的 SSL 代理软件，因此 API 端点的 SSL 配置将是一致的。OpenStack  服务进程将无法直接访问用于 SSL/TLS 的私钥，因为您将以不同的用户身份运行 SSL 代理，并使用权限限制访问（以及使用 SELinux  之类的额外强制访问控制）。理想情况下，我们会让 API 端点在 Unix  套接字上监听，这样我们就可以使用权限和强制访问控制来限制对它的访问。不幸的是，根据我们的测试，这在 Eventlet  中目前似乎不起作用。这是一个很好的未来发展目标。
 
@@ -1422,13 +1430,13 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 需要检查流量的高可用性或负载均衡部署会怎样？以前的部署模型（与 API 端点位于同一物理主机上的  SSL/TLS）不允许进行深度数据包检测，因为流量是加密的。如果仅出于基本路由目的而需要检查流量，则负载均衡器可能没有必要访问未加密的流量。HAProxy 能够在握手期间提取 SSL/TLS 会话 ID，然后可以使用该 ID 来实现会话亲和性（会话 ID 配置详细信息 此处  ）。HAProxy还可以使用TLS服务器名称指示（SNI）扩展来确定应将流量路由到的位置（SNI配置详细信息请在此处）。这些功能可能涵盖了一些最常见的负载均衡器需求。在这种情况下，HAProxy 将能够将 HTTPS 流量直接传递到 API 端点系统：
 
-![../_images/secure-arch-ref-3.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-3.png)
+![HAProxy 负载均衡器将 HTTPS 流量直接转发到 API 端点](https://docs.openstack.org/security-guide/_images/secure-arch-ref-3.png)
 
 #### 外部和内部环境的加密分离 
 
 如果您希望对外部和内部环境进行加密分离，该怎么办？公有云提供商可能希望其面向公众的服务（或代理）使用由 CA 颁发的证书，该证书链接到受信任的根 CA，该根 CA 分布在流行的 SSL/TLS Web  浏览器软件中。对于内部服务，可能希望改用自己的 PKI 来颁发 SSL/TLS 证书。可以通过在网络边界终止  SSL，然后使用内部颁发的证书重新加密来实现这种加密分离。流量将在面向公众的 SSL/TLS  代理上短时间内未加密，但永远不会以明文形式通过网络传输。如果负载均衡器上确实需要深度数据包检测，也可以使用用于实现加密分离的相同重新加密方法。下面是此部署模型的样子：下面是此部署模型的外观:
 
-![../_images/secure-arch-ref-4.png](https://docs.openstack.org/security-guide/_images/secure-arch-ref-4.png)
+![外部与内部环境在网络边界终止并重新加密 SSL/TLS 的架构](https://docs.openstack.org/security-guide/_images/secure-arch-ref-4.png)
 
 与大多数事情一样，需要权衡取舍。主要的权衡是在安全性和性能之间。加密是有代价的，但被黑客入侵也是有代价的。每个部署的安全性和性能要求都会有所不同，因此如何使用 SSL/TLS 最终将由个人决定。
 
@@ -3227,7 +3235,7 @@ manila-data
 
 下图中，您可以看到共享文件系统服务的不同部分如何相互交互。
 
-![../_images/manila-intro.png](https://docs.openstack.org/security-guide/_images/manila-intro.png)
+![共享文件系统服务的组件架构及其交互关系](https://docs.openstack.org/security-guide/_images/manila-intro.png)
 
 除了已经描述的服务之外，您还可以在图像上看到另外两个实体： `python-manilaclient` 和 `storage controller` 。
 
@@ -3892,7 +3900,7 @@ L3 代理（neutron-L3-agent）
 
 下图显示了 OpenStack Networking 组件的架构和网络流程图：
 
-[![../_images/sdn-connections.png](https://docs.openstack.org/security-guide/_images/sdn-connections.png)](https://docs.openstack.org/security-guide/_images/sdn-connections.png)
+[![OpenStack Networking 组件架构和网络流量路径](https://docs.openstack.org/security-guide/_images/sdn-connections.png)](https://docs.openstack.org/security-guide/_images/sdn-connections.png)
 
 #### OpenStack Networking 服务在物理服务器上的放置 
 
@@ -3900,7 +3908,7 @@ L3 代理（neutron-L3-agent）
 
 ##### 物理服务器的网络连接 
 
-[![../_images/1aa-network-domains-diagram.png](https://docs.openstack.org/security-guide/_images/1aa-network-domains-diagram.png)](https://docs.openstack.org/security-guide/_images/1aa-network-domains-diagram.png)
+[![OpenStack 物理服务器在管理、访客、存储和公共网络中的连接](https://docs.openstack.org/security-guide/_images/1aa-network-domains-diagram.png)](https://docs.openstack.org/security-guide/_images/1aa-network-domains-diagram.png)
 
 标准的 OpenStack Networking 设置最多有四个不同的物理数据中心网络：
 
@@ -4033,7 +4041,7 @@ neutron-l3-agent 被许多插件用于实现 L3 转发，仅支持 IPv4 转发�
 - OpenStack 网络节点：管理、客户端，以及可能的公共节点，具体取决于正在使用的 neutron-plugin。
 - SDN 服务节点：管理、访客和可能的公共服务，具体取决于使用的产品。
 
-[![../_images/1aa-logical-neutron-flow.png](https://docs.openstack.org/security-guide/_images/1aa-logical-neutron-flow.png)](https://docs.openstack.org/security-guide/_images/1aa-logical-neutron-flow.png)
+[![租户实例创建流程涉及的 Networking 服务与安全域映射](https://docs.openstack.org/security-guide/_images/1aa-logical-neutron-flow.png)](https://docs.openstack.org/security-guide/_images/1aa-logical-neutron-flow.png)
 
 要隔离 OpenStack Networking 服务与其他 OpenStack 核心服务之间的敏感数据通信，请将这些通信通道配置为仅允许通过隔离的管理网络进行通信。
 
@@ -4244,7 +4252,7 @@ OpenStack 对象存储 （swift） 服务提供通过 HTTP 存储和检索数据
    - 容器服务
    - 对象服务
 
-[![_images/swift_network_diagram-1.png](https://docs.openstack.org/security-guide/_images/swift_network_diagram-1.png)](https://docs.openstack.org/security-guide/_images/swift_network_diagram-1.png)
+[![对象存储代理、认证和存储服务的组件关系示例](https://docs.openstack.org/security-guide/_images/swift_network_diagram-1.png)](https://docs.openstack.org/security-guide/_images/swift_network_diagram-1.png)
 
 OpenStack 对象存储管理指南 （2013） 中的示例图 
 
@@ -4279,7 +4287,7 @@ rsync 协议用于在存储服务节点之间复制数据以实现高可用性�
 
 下图演示了一种可能的网络体系结构。
 
-[![_images/swift_network_diagram-2.png](https://docs.openstack.org/security-guide/_images/swift_network_diagram-2.png)](https://docs.openstack.org/security-guide/_images/swift_network_diagram-2.png)
+[![带管理节点 OSAM 的对象存储网络架构](https://docs.openstack.org/security-guide/_images/swift_network_diagram-2.png)](https://docs.openstack.org/security-guide/_images/swift_network_diagram-2.png)
 
 具有管理节点（OSAM）的对象存储网络架构
 
@@ -4843,7 +4851,7 @@ qpid_sasl_mechanisms = <space separated list of SASL mechanisms to use for auth>
 
 下图显示了数据处理服务如何适应更大的 OpenStack 生态系统的概念视图。
 
-![../_images/data_processing_architecture.png](https://docs.openstack.org/security-guide/_images/data_processing_architecture.png)
+![数据处理服务在 OpenStack 生态系统中的组件关系](https://docs.openstack.org/security-guide/_images/data_processing_architecture.png)
 
 数据处理服务在集群配置过程中大量使用计算、编排、镜像和块存储服务。它还将使用在群集创建期间提供的由网络服务创建的一个或多个网络来管理实例。当用户运行框架应用程序时，控制器和集群将访问对象存储服务。鉴于这些服务用法，我们建议按照系统文档中概述的说明对安装的所有组件进行编目。
 
@@ -5116,7 +5124,7 @@ OpenStack 项目中的所有服务都访问单个数据库。目前没有用于�
 
 默认情况下，每个 OpenStack 服务及其进程都使用一组共享凭据访问数据库。这使得审核数据库操作和撤消服务及其进程对数据库的访问权限变得特别困难。
 
-![../_images/databaseusername.png](https://docs.openstack.org/security-guide/_images/databaseusername.png)
+![OpenStack 服务共享数据库凭据的访问模型](https://docs.openstack.org/security-guide/_images/databaseusername.png)
 
 ##### Nova-conductor
 
@@ -5128,7 +5136,7 @@ OpenStack 项目中的所有服务都访问单个数据库。目前没有用于�
 - 使用 TLS 保护通信
 - 为每个 OpenStack 服务端点创建唯一的数据库用户帐户（如下图所示）
 
-![../_images/databaseusernamessl.png](https://docs.openstack.org/security-guide/_images/databaseusernamessl.png)
+![各服务使用独立数据库账户并经 TLS 访问数据库](https://docs.openstack.org/security-guide/_images/databaseusernamessl.png)
 
 #### 数据库认证和访问控制
 
@@ -5207,7 +5215,7 @@ Nova-conductor 通过 RPC 接收请求并代表调用服务执行操作，而无
 
 这种抽象的优点是将服务限制为使用参数执行方法，类似于存储过程，从而防止大量系统直接访问或修改数据库数据。这是在不在数据库本身的上下文或范围内存储或执行这些过程的情况下完成的，这是对典型存储过程的常见批评。
 
-![../_images/novaconductor.png](https://docs.openstack.org/security-guide/_images/novaconductor.png)
+![Nova-conductor 代理计算节点与数据库之间的通信](https://docs.openstack.org/security-guide/_images/novaconductor.png)
 
 遗憾的是，此解决方案使更细粒度的访问控制和审核数据访问的能力的任务复杂化。由于 nova-conductor 服务通过 RPC 接收请求，因此它突出了提高消息传递安全性的重要性。任何有权访问消息队列的节点都可以执行  nova-conductor 提供的这些方法，并有效地修改数据库。
 
@@ -5563,7 +5571,7 @@ Virtio RNG 是一个随机数生成器，默认情况下用作 `/dev/random` 熵
 
 可以同时应用多个筛选器，例如，筛选器用于确保在一组特定主机的成员上创建实例，以及 `ServerGroupAntiAffinity` 用于确保不会在另一组特定主机上创建同一实例的筛选器 `ServerGroupAffinity` 。应仔细分析这些筛选器，以确保它们不会相互冲突，并导致阻止创建实例的规则。
 
-![../_images/filteringWorkflow1.png](https://docs.openstack.org/security-guide/_images/filteringWorkflow1.png)
+![Nova 实例创建过程中的筛选器工作流及冲突规则](https://docs.openstack.org/security-guide/_images/filteringWorkflow1.png)
 
 `GroupAffinity` 和 `GroupAntiAffinity` 筛选器冲突，不应同时启用。
 
@@ -6170,7 +6178,7 @@ OpenStack VMT 建议，对项目推荐的部署进行架构审查是一种适当
 
 此示例显示了 barbican 架构图：
 
-![../_images/security_review_barbican_architecture.png](https://docs.openstack.org/security-guide/_images/security_review_barbican_architecture.png)
+![Barbican 服务架构图，展示组件交互与信任边界](https://docs.openstack.org/security-guide/_images/security_review_barbican_architecture.png)
 
 #### 数据资产
 

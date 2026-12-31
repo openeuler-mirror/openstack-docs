@@ -1,3 +1,10 @@
+---
+description: Defines the user scope, business objectives, technical constraints, and functional requirements of the openEuler OpenStack development platform.
+keywords: [OpenStack, development platform, requirements, software architecture, automation]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.7
+---
 
 # openEuler OpenStack Development Platform Requirements Specification
 

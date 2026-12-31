@@ -1,3 +1,11 @@
+---
+description: 说明 openEuler OpenStack 开发平台的用户范围、业务目标、技术约束与功能需求，为平台设计与验收提供依据。
+keywords: [OpenStack, 开发平台, 需求分析, 软件架构, 自动化]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.7
+---
+
 # openEuler OpenStack开发平台需求说明书
 
 ## 背景

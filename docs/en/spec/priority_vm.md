@@ -1,3 +1,10 @@
+---
+description: Describes the design, resource model, API, and implementation of high and low priority virtual machine co-location in OpenStack Nova.
+keywords: [OpenStack, Nova, virtual machine, resource scheduling, QoS]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.7
+---
 
 # High and Low Priority VM Co-location
 

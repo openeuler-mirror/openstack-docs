@@ -1,3 +1,11 @@
+---
+description: 介绍在 openEuler 上使用 DevStack 安装 OpenStack 的配置与操作步骤，并说明已验证版本和注意事项。
+keywords: [DevStack, OpenStack, openEuler, 安装, 开源云]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
+
 # 使用Devstack安装OpenStack
 
 [TOC]

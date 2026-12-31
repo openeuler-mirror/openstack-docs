@@ -1,3 +1,10 @@
+---
+description: 介绍 openEuler OpenStack 开发平台 oos 的建设背景、目标、总体架构与核心功能，帮助开发者降低 OpenStack 开发与测试门槛。
+keywords: [openEuler, OpenStack, oos, 开发平台, 自动化]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.8
+---
 
 # openEuler OpenStack 开发平台
 

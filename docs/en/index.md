@@ -1,3 +1,11 @@
+---
+description: Introduces the openEuler OpenStack SIG, including its objectives, meetings, supported OpenStack releases, and ways to participate.
+keywords: [openEuler, OpenStack SIG, cloud computing, release support, community]
+changefreq: monthly
+author: OpenStack SIG
+priority: 1.0
+---
+
 # openEuler OpenStack SIG
 
 ## SIG Work Objectives and Scope
@@ -188,4 +196,4 @@ SIG has also jointly created a series of self-developed projects with major vend
 ## Communication Group
 
 Add the assistant and reply "join group" to enter the openEuler sig-OpenStack communication group.
-![assistant](./img/wechat_group_assistant.jpg)
+![Open Source Assistant WeChat QR code for joining the openEuler sig-OpenStack group](./img/wechat_group_assistant.jpg)

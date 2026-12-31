@@ -1,3 +1,10 @@
+---
+description: 介绍 OpenStack Nova 高优先级与低优先级虚拟机混部特性的设计、资源模型、API 及实现机制。
+keywords: [OpenStack, Nova, 虚拟机, 资源调度, QoS]
+changefreq: monthly
+author: OpenStack SIG
+priority: 0.7
+---
 
 # 高低优先级虚拟机混部
 
