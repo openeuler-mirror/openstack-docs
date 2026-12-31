@@ -8,8 +8,6 @@ priority: 0.8
 
 # OpenStack Gazpacho 部署指南（三节点）
 
-[TOC]
-
 本文档是基于 openEuler 24.03 LTS SP5 的 OpenStack **2026.1 Gazpacho** 部署指南，在阅读过程中，如果您有任何疑问或者发现任何问题，请咨询部署维护人员。
 
 **约定**

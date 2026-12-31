@@ -8,8 +8,6 @@ priority: 0.8
 
 # Installing OpenStack Using DevStack
 
-[TOC]
-
 Currently, the upstream DevStack project natively supports installing OpenStack on openEuler. openEuler 20.03 LTS SP2 has been verified and is backed by official upstream CI quality assurance. Other versions of openEuler require users to test on their own (verified on openEuler master branch as of 2022-04-25).
 
 ## Installation Steps

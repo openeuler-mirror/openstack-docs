@@ -8,8 +8,6 @@ priority: 0.8
 
 # OpenStack Antelope Deployment Guide
 
-[TOC]
-
 This document is the OpenStack deployment guide based on openEuler 24.03 LTS SP5, written by the openEuler OpenStack SIG. The content is contributed by SIG members. If you have any questions or find any issues during reading, please [contact](https://www.openeuler.openatom.cn/zh/sig/sig-openstack) the SIG maintainers, or directly [submit an issue](https://atomgit.com/openeuler/openstack/issues)
 
 **Conventions**
@@ -50,7 +48,7 @@ OpenStack SIG provides multiple methods to deploy OpenStack based on openEuler t
 
 This document is based on the classic three-node environment for OpenStack deployment. The three nodes are Controller node, Compute node, and Storage node. The storage node generally only deploys storage services. If resources are limited, you can skip deploying this node separately and deploy the services from the storage node on the compute node.
 
-First, prepare three openEuler 24.03 LTS SP5 environments. Download and install the corresponding image based on your environment: [ISO image](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/ISO/), [qcow2 image](https://repo.openeuler.org/openEuler-24.03-LTS-SP2/virtual_machine_img/).
+First, prepare three openEuler 24.03 LTS SP5 environments. Download and install the corresponding image based on your environment: [ISO image](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/ISO/), [qcow2 image](https://repo.openeuler.org/openEuler-24.03-LTS-SP5/virtual_machine_img/).
 
 The installation follows the following topology:
 

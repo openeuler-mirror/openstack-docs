@@ -10,8 +10,6 @@ priority: 0.8
 
 This document is translated from the [Upstream Security Guide](https://docs.openstack.net.cn/security-guide/)
 
-[TOC]
-
 ## Abstract
 
 This book provides best practices and conceptual information for securing OpenStack clouds.

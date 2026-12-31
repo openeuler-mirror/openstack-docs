@@ -103,16 +103,15 @@ Note:
 Queens、Rocky、Train版本的支持放在SIG官方认证的第三方软件平台oepkg:
 
 - 20.03-LTS-SP1 Train: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP1/contrib/openstack/train/>
-<https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP1/contrib/openstack/train/>
     该Train版本不是纯原生代码，包含了智能网卡支持的相关代码，用户使用前请自行评审
 
-- 20.03-LTS-SP2 Rocky： <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/queens/>
+- 20.03-LTS-SP2 Queens: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/queens/>
 
-- 20.03-LTS-SP3 Rocky： <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/rocky/>
+- 20.03-LTS-SP2 Rocky: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/rocky/>
 
-- 20.03-LTS-SP2 Queens： <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/queens/>
+- 20.03-LTS-SP3 Queens: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/queens/>
 
-- 20.03-LTS-SP3 Rocky： <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/rocky/>
+- 20.03-LTS-SP3 Rocky: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/rocky/>
 
 另外，20.03-LTS-SP1虽然有Queens、Rocky版本的软件包，但未经过验证，请谨慎使用：
 
@@ -158,7 +157,8 @@ SIG maintainer每半年也会例行审视当前maintainer列表，如果发现�
 |韩光宇|[`han-guangyu`](https://atomgit.com/han-guangyu)|<hanguangyu@uniontech.com>|统信软件|
 |王东兴|[`desert-sailor`](https://atomgit.com/desert-sailor)|<dongxing.wang_a@thundersoft.com>|创达奥思维|
 |郑挺|[`tzing_t`](https://atomgit.com/tzing_t)|<zhengting13@huawei.com>|华为|
-|陈智超|[`unac`](https://atomgit.com/unac)|<1317113781@qq.com>|华为|
+|王静|[`Accessac`](https://atomgit.com/Accessac)|<wangjing@uniontech.com>|统信软件|
+|陈智超|[`unac`](https://atomgit.com/unac)|<zchao_chen@126.com>|华为|
 
 ## 如何贡献
 

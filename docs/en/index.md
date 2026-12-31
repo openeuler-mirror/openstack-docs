@@ -103,14 +103,13 @@ Note:
 Support for Queens, Rocky, and Train versions is hosted on SIG's officially certified third-party software platform oepkg:
 
 - 20.03-LTS-SP1 Train: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP1/contrib/openstack/train/>
-<https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP1/contrib/openstack/train/>
     This Train version is not pure native code and includes related code for smart NIC support. Users should review it themselves before use.
 
-- 20.03-LTS-SP2 Rocky: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/queens/>
-
-- 20.03-LTS-SP3 Rocky: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/rocky/>
-
 - 20.03-LTS-SP2 Queens: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/queens/>
+
+- 20.03-LTS-SP2 Rocky: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP2/budding-openeuler/openstack/rocky/>
+
+- 20.03-LTS-SP3 Queens: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/queens/>
 
 - 20.03-LTS-SP3 Rocky: <https://repo.oepkgs.net/openEuler/rpm/openEuler-20.03-LTS-SP3/budding-openeuler/openstack/rocky/>
 
@@ -158,7 +157,8 @@ SIG maintainers also review the current maintainer list every six months. If con
 | `Han Guangyu` | [`han-guangyu`](https://atomgit.com/han-guangyu)|<hanguangyu@uniontech.com>|UnionTech Software|
 | `Wang Dongxing` | [`desert-sailor`](https://atomgit.com/desert-sailor)|<dongxing.wang_a@thundersoft.com>|Thundersoft|
 | `Zheng Ting` | [`tzing_t`](https://atomgit.com/tzing_t)|<zhengting13@huawei.com>|Huawei|
-| `Chen Zhichao` | [`unac`](https://atomgit.com/unac)|<1317113781@qq.com>|Huawei|
+| `Wang Jing` | [`Accessac`](https://atomgit.com/Accessac)|<wangjing@uniontech.com>|UnionTech Software|
+| `Chen Zhichao` | [`unac`](https://atomgit.com/unac)|<zchao_chen@126.com>|Huawei|
 
 ## How to Contribute
 

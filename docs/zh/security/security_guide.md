@@ -10,8 +10,6 @@ priority: 0.8
 
 本文翻译自[上游安全指南](https://docs.openstack.net.cn/security-guide/)
 
-[TOC]
-
 ## 摘要
 
 本书提供了有关保护OpenStack云的最佳实践和概念信息。
